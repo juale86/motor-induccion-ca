@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paso 2 · Monofásico de inducción: el campo pulsa · v6 Tensión en volts</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+<main>
+<header class="top"><h1>Paso 2 · Monofásico de inducción: el campo pulsa · v6 Tensión en volts</h1><nav style="display:flex;gap:12px;font-size:14px"><a href="index.html">Visor</a><a href="../../index.html">Índice</a></nav></header>
+<h2 class="sr-only">Motor monofásico de inducción sin capacitor con pares de polos, espiras, frecuencia real, tensión de entrada en volts y velocidad de reproducción.</h2>
+<style>
+.mc{background:var(--bg-neutral);border-radius:var(--radius);padding:8px 12px}
+.mc p{margin:0}
+.ml{font-size:12px;color:var(--text-secondary)}
+.mv{font-size:18px;font-weight:500;color:var(--text-primary)}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row label{font-size:14px;color:var(--text-primary);min-width:92px}
+.row output{font-size:14px;font-weight:500;min-width:58px;text-align:right;color:var(--text-primary)}
+button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.lg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-primary)}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.sy{width:18px;height:18px;border-radius:50%;flex:none;background:#FFE066;color:#412402;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.cap{font-size:13px;color:var(--text-secondary)}
+details{border:0.5px solid var(--border-strong);border-radius:var(--radius);padding:8px 12px;margin-top:10px}
+summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
+</style>
+<div id="v3" style="width:100%"><canvas id="cv" style="width:100%;display:block;touch-action:pan-y"></canvas></div>
+<div class="bt">
+<button id="bP"><i class="ti ti-player-pause" aria-hidden="true"></i> Pausa</button>
+<button id="bF" class="on">Fuerzas</button>
+<button id="bD">Dos campos</button>
+<button id="bV">Vista de frente</button>
+<button id="zI" aria-label="Acercar"><i class="ti ti-zoom-in" aria-hidden="true"></i></button>
+<button id="zO" aria-label="Alejar"><i class="ti ti-zoom-out" aria-hidden="true"></i></button>
+</div>
+<div class="bt">
+<button id="bL"><i class="ti ti-rotate-2" aria-hidden="true"></i> Empujón</button>
+<button id="bRr"><i class="ti ti-rotate-clockwise-2" aria-hidden="true"></i> Empujón</button>
+<button id="bX"><i class="ti ti-hand-stop" aria-hidden="true"></i> Frenar</button>
+</div>
+<div class="bt"><span class="cap">Ver a través:</span>
+<button id="tC" class="on">Núcleo rotor</button><button id="tS">Estator</button><button id="tB">Bobinas</button>
+</div>
+<div class="row"><label for="sk">Velocidad</label><input type="range" id="sk" min="5" max="100" step="5" value="25" style="flex:1"><output id="ok">1/200</output></div>
+<div class="row"><label for="sp">Pares de polos</label><input type="range" id="sp" min="1" max="3" step="1" value="1" style="flex:1"><output id="op">1 (2 polos)</output></div>
+<div class="row"><label for="sn">Espiras</label><input type="range" id="sn" min="1" max="5" step="1" value="3" style="flex:1"><output id="on">3</output></div>
+<div class="row"><label for="sf">Frecuencia</label><input type="range" id="sf" min="10" max="60" step="5" value="50" style="flex:1"><output id="of">50 Hz</output></div>
+<div class="row"><label for="sv">V<sub>i</sub></label><input type="range" id="sv" min="90" max="240" step="5" value="220" style="flex:1"><output id="ov">220 V</output></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
+<div class="mc"><p class="ml">Vel. sincrónica</p><p class="mv" id="mS">3000 rpm</p></div>
+<div class="mc"><p class="ml">Vel. rotor</p><p class="mv" id="mR">0 rpm</p></div>
+<div class="mc"><p class="ml">Corriente bobina</p><p class="mv" id="mI">1.00×</p></div>
+<div class="mc"><p class="ml">Campo</p><p class="mv" id="mB">1.00×</p></div>
+<div class="mc"><p class="ml">Polos</p><p class="mv" id="mP">2</p></div>
+<div class="mc"><p class="ml">Fuerza máxima</p><p class="mv" id="mT">1.0×</p></div>
+<div class="mc" style="grid-column:1 / -1"><p class="ml">Estado</p><p class="mv" id="mE" style="font-size:15px">Quieto</p></div>
+</div>
+<details id="dW"><summary>Campo y fuerza en el tiempo</summary>
+<canvas id="wv" style="width:100%;height:150px;display:block;margin-top:8px"></canvas>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin:4px 0">
+<span class="lg"><span class="sw" style="background:#AFA9EC"></span>Campo (sigue a la corriente)</span>
+<span class="lg"><span class="sw" style="background:#97C459"></span>Fuerza de giro neta</span>
+</div>
+</details>
+<details class="expl"><summary>Explicación</summary><div style="font-size:15px;line-height:1.6;color:var(--text-primary)"><p>Versión final del paso 2: la tensión se ajusta en volts con <b>V<sub>i</sub></b> (tensión de entrada), de 90 a 240 V. 220 V es la tensión nominal del motor monofásico en Argentina.</p>
+<ul>
+<li>La fuerza crece con el cuadrado de la tensión: a 150 V cae a menos de la mitad. Es lo que pasa cuando un motor arranca mal porque la línea está baja.</li>
+<li>Por encima de 220 V, con pocas espiras, el hierro se satura.</li>
+</ul>
+<p><b>Pendiente:</b> hablar de cómo están las bobinas en un motor real, repartidas en ranuras en lugar de polos salientes.</p></div></details>
+<details><summary>Leyenda de colores</summary>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:8px">
+<div class="lg"><span class="sw" style="background:#8a8780"></span>Estator (hierro)</div>
+<div class="lg"><span class="sw" style="background:#D0743C"></span>Bobinas (cobre)</div>
+<div class="lg"><span class="sw" style="background:#E24B4A"></span>Polo norte ahora</div>
+<div class="lg"><span class="sw" style="background:#378ADD"></span>Polo sur ahora</div>
+<div class="lg"><span class="sw" style="background:#5F5E5A"></span>Núcleo del rotor</div>
+<div class="lg"><span class="sw" style="background:#D3D1C7"></span>Jaula (aluminio)</div>
+<div class="lg"><span class="sw" style="background:#3C3489"></span>Fuente (red)</div>
+<div class="lg"><span class="sw" style="background:#FFE066;border-radius:50%"></span>Corriente</div>
+<div class="lg"><span class="sw" style="background:#AFA9EC"></span>Campo que pulsa</div>
+<div class="lg"><span class="sw" style="background:#5DCAA5"></span>Mitad que gira ↺</div>
+<div class="lg"><span class="sw" style="background:#ED93B1"></span>Mitad que gira ↻</div>
+<div class="lg"><span class="sw" style="background:#97C459"></span>Fuerzas en barras y neta</div>
+<div class="lg"><span class="sy">×</span>Corriente entra</div>
+<div class="lg"><span class="sy">•</span>Corriente sale hacia vos</div>
+</div>
+</details>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const cv=$('cv'),wv=$('wv');
+const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(36,1,.1,100);
+scene.add(new THREE.AmbientLight(0xffffff,.6));
+const d1=new THREE.DirectionalLight(0xffffff,.9);d1.position.set(4,7,8);scene.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,.35);d2.position.set(-6,-3,-5);scene.add(d2);
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.15},o||{}));
+const V=(x,y,z)=>new THREE.Vector3(x||0,y||0,z||0);
+function seg(a,b,r,m,p){const d=V().subVectors(b,a),l=d.length();if(l<1e-4)return;const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,10),m);me.position.copy(a).add(b).multiplyScalar(.5);me.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());p.add(me);const j=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),m);j.position.copy(b);p.add(j)}
+function poly(pts,r,m,p){for(let i=0;i<pts.length-1;i++)seg(pts[i],pts[i+1],r,m,p)}
+const rz=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return V(v.x*c-v.y*s,v.x*s+v.y*c,v.z)};
+function arcPts(R,a1,a2,z,n){const p=[];for(let i=0;i<=n;i++){const a=a1+(a2-a1)*i/n;p.push(V(R*Math.cos(a),R*Math.sin(a),z))}return p}
+function circTex(kind,bg,fg){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle=bg;g.beginPath();g.arc(64,64,60,0,7);g.fill();g.strokeStyle=fg;g.fillStyle=fg;g.lineWidth=12;g.lineCap='round';
+if(kind==='x'){g.beginPath();g.moveTo(36,36);g.lineTo(92,92);g.moveTo(92,36);g.lineTo(36,92);g.stroke()}
+else if(kind==='o'){g.beginPath();g.arc(64,64,16,0,7);g.fill()}
+else{g.font='500 76px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(kind,64,70)}
+return new THREE.CanvasTexture(c)}
+function srcTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#3C3489';g.fillRect(0,0,128,128);g.strokeStyle='#EEEDFE';g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(64,64,44,0,7);g.stroke();g.beginPath();for(let x=0;x<=56;x++){const px=36+x,py=64-18*Math.sin(x/56*2*Math.PI);x?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();return new THREE.CanvasTexture(c)}
+const steel=M(0x8a8780,{metalness:.5,roughness:.5,transparent:true});
+const cu=M(0xD0743C,{metalness:.55,roughness:.35,transparent:true});
+const coreM=M(0x5F5E5A,{metalness:.5,roughness:.5,transparent:true,opacity:.22,depthWrite:false});
+const alu=M(0xD3D1C7,{metalness:.6,roughness:.35});
+const wm=M(0x8a8780);
+let tS=false,tB=false,tC=true;
+function setOp(ms,t,o){ms.forEach(m=>{m.opacity=t?(o||.2):1;m.depthWrite=!t;m.needsUpdate=true})}
+function mkP(pts){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+pts[i].distanceTo(pts[i-1]));return{pts,L,T:L[L.length-1]}}
+function at(p,s,o){s=((s%p.T)+p.T)%p.T;let i=1;while(i<p.L.length-1&&p.L[i]<s)i++;const t=(s-p.L[i-1])/(p.L[i]-p.L[i-1]||1);return o.lerpVectors(p.pts[i-1],p.pts[i],t)}
+const stator=new THREE.Group();scene.add(stator);
+const sh=new THREE.Shape();sh.absarc(0,0,2.6,0,Math.PI*2,false);const hl=new THREE.Path();hl.absarc(0,0,2.2,0,Math.PI*2,true);sh.holes.push(hl);
+const yoke=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:2.4,bevelEnabled:false,curveSegments:64}),steel);yoke.position.z=-1.2;stator.add(yoke);
+const src=new THREE.Mesh(new THREE.BoxGeometry(.7,.6,.5),new THREE.MeshStandardMaterial({map:srcTex(),roughness:.6}));src.position.set(0,3.0,1.9);scene.add(src);
+const spN=new THREE.SpriteMaterial({map:circTex('N','#E24B4A','#ffffff'),depthTest:false}),spS=new THREE.SpriteMaterial({map:circTex('S','#378ADD','#ffffff'),depthTest:false});
+const fieldM=new THREE.LineBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.6}),fcM=new THREE.MeshBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.7});
+const coneG=new THREE.ConeGeometry(.06,.18,8);
+let P=1,NT=3,poleG=new THREE.Group(),fieldG=new THREE.Group(),shoes=[],sprites=[],fCones=[],pC=null;stator.add(poleG);scene.add(fieldG);
+const zA=1.6,zB=1.9,zC=2.2;
+function clearG(g){g.traverse(o=>{if(o.geometry&&o.geometry!==coneG)o.geometry.dispose()});while(g.children.length)g.remove(g.children[0])}
+function build(){clearG(poleG);clearG(fieldG);sprites.forEach(s=>scene.remove(s));shoes=[];sprites=[];fCones=[];
+const n=2*P,aw=P===1?.35:.25,swh=P===1?.75:(P===2?.55:.4),cw=aw+.15;const starts=[],ends=[],coils=[];
+for(let k=0;k<n;k++){const phi=k*Math.PI/P;
+const arm=new THREE.Mesh(new THREE.BoxGeometry(.75,2*aw,2.4),steel);arm.position.copy(rz(V(1.875,0,0),phi));arm.rotation.z=phi;poleG.add(arm);
+const sm_=M(0x8a8780,{metalness:.4,roughness:.5,transparent:true});if(tS){sm_.opacity=.2;sm_.depthWrite=false}shoes.push(sm_);
+const shoe=new THREE.Mesh(new THREE.BoxGeometry(.4,2*swh,2.4),sm_);shoe.position.copy(rz(V(1.3,0,0),phi));shoe.rotation.z=phi;poleG.add(shoe);
+const sp=new THREE.Sprite(spN);sp.scale.set(.36,.36,1);sp.renderOrder=5;sp.position.copy(rz(V(1.3,0,1.4),phi));scene.add(sp);sprites.push(sp);
+const mir=k%2?-1:1,pts=[];for(let t=0;t<NT;t++){const x=1.58+t*.13;pts.push(V(x,mir*cw,1.32),V(x,mir*cw,-1.32),V(x,-mir*cw,-1.32),V(x,-mir*cw,1.32))}
+const rp=pts.map(v=>rz(v,phi));poly(rp,.045,cu,poleG);coils.push(rp);starts.push(rp[0]);ends.push(rp[rp.length-1])}
+const ang=v=>Math.atan2(v.y,v.x);
+const path=[];const s0=starts[0],a0=ang(s0);
+const inL=[V(.3,3.0,zB),V(.3,2.75,zB),...arcPts(2.45,Math.PI/2,a0,zB,10),V(s0.x,s0.y,zB),s0];poly(inL,.035,wm,poleG);path.push(...inL);
+for(let k=0;k<n;k++){path.push(...coils[k].slice(1));if(k<n-1){const e=ends[k],s=starts[k+1];let a1=ang(e),a2=ang(s);while(a2<a1)a2+=2*Math.PI;const lk=[e,V(e.x,e.y,zA),...arcPts(2.35,a1,a2,zA,8),V(s.x,s.y,zA),s];poly(lk,.035,wm,poleG);path.push(...lk.slice(1))}}
+const eN=ends[n-1];let a1=ang(eN);if(a1<0)a1+=2*Math.PI;let a2=Math.PI/2;if(Math.abs(a1-a2)>Math.abs(a1-(a2+2*Math.PI)))a2+=2*Math.PI;
+const ret=[eN,V(eN.x,eN.y,zC),...arcPts(2.55,a1,a2,zC,14),V(-.3,2.75,zC),V(-.3,3.0,zC)];poly(ret,.035,wm,poleG);path.push(...ret.slice(1),V(.3,3.0,zB));
+pC=mkP(path);
+if(P===1){for(const y of[-.6,-.3,0,.3,.6]){fieldG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(-1.05,y,0),V(1.05,y,0)]),fieldM));for(const x of[-.5,.5]){const c=new THREE.Mesh(coneG,fcM);c.position.set(x,y,0);fieldG.add(c);fCones.push({c,dir:V(1,0,0),k:1})}}}
+else{for(let k=0;k<n;k++){const a=k*Math.PI/P,b=(k+1)*Math.PI/P,mid=(a+b)/2,cd=Math.cos((b-a)/2);
+for(const d of[.42,.62,.82]){const Cr=2*d-cd,p0=V(Math.cos(a),Math.sin(a),0),p2=V(Math.cos(b),Math.sin(b),0),c1=V(Cr*Math.cos(mid),Cr*Math.sin(mid),0);
+const curve=new THREE.QuadraticBezierCurve3(p0,c1,p2);fieldG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(24)),fieldM));
+const c=new THREE.Mesh(coneG,fcM);c.position.copy(curve.getPoint(.5));fieldG.add(c);fCones.push({c,dir:curve.getTangent(.5).normalize(),k})}}}}
+const rot=new THREE.Group();scene.add(rot);
+const core=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,2.3,40),coreM);core.rotation.x=Math.PI/2;rot.add(core);
+const NB=18,rb=.9;
+for(let j=0;j<NB;j++){const a=j*2*Math.PI/NB;seg(V(rb*Math.cos(a),rb*Math.sin(a),-1.2),V(rb*Math.cos(a),rb*Math.sin(a),1.2),.065,alu,rot)}
+for(const z of[-1.2,1.2]){const t=new THREE.Mesh(new THREE.TorusGeometry(rb,.1,10,48),alu);t.position.z=z;rot.add(t)}
+seg(V(0,0,-1.9),V(0,0,2.0),.08,M(0x9a9a9a,{metalness:.7,roughness:.3}),rot);
+const tick=new THREE.Mesh(new THREE.BoxGeometry(.08,.5,.06),M(0xFAC775));tick.position.set(0,.45,1.35);rot.add(tick);
+function arrow(c,r,hr,hl){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35});const s=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,10),m),h=new THREE.Mesh(new THREE.ConeGeometry(hr,hl,14),m);g.add(s,h);g.userData={s,h,hl};scene.add(g);return g}
+function setArrow(g,o,dir,len,vis){const{s,h,hl}=g.userData;g.position.copy(o);g.quaternion.setFromUnitVectors(V(0,1,0),dir.clone().normalize());const L=Math.max(len-hl,.01);s.scale.y=L;s.position.y=L/2;h.position.y=L+hl/2;g.visible=vis}
+const aRes=arrow(0xAFA9EC,.07,.17,.32);const aFw=[0,1,2].map(()=>arrow(0x5DCAA5,.045,.12,.24)),aBw=[0,1,2].map(()=>arrow(0xED93B1,.045,.12,.24));
+const barA=[];for(let j=0;j<NB;j++)barA.push(arrow(0x97C459,.03,.08,.16));
+const arcG=new THREE.Group();scene.add(arcG);{const m=new THREE.MeshStandardMaterial({color:0x97C459,emissive:0x97C459,emissiveIntensity:.35});const ar=1.4,r0=.55;arcG.add(new THREE.Mesh(new THREE.TorusGeometry(r0,.05,8,32,ar),m));const cn=new THREE.Mesh(new THREE.ConeGeometry(.13,.28,14),m);cn.position.set(r0*Math.cos(ar),r0*Math.sin(ar),0);cn.quaternion.setFromUnitVectors(V(0,1,0),V(-Math.sin(ar),Math.cos(ar),0));arcG.add(cn);arcG.position.z=1.75;arcG.rotation.z=.5}
+const mX=new THREE.MeshBasicMaterial({map:circTex('x','#FFE066','#412402'),transparent:true,side:THREE.DoubleSide});
+const mO=new THREE.MeshBasicMaterial({map:circTex('o','#FFE066','#412402'),transparent:true,side:THREE.DoubleSide});
+const dG=new THREE.CircleGeometry(.085,20),bd=[];for(let j=0;j<NB;j++){const d=new THREE.Mesh(dG,mX);scene.add(d);bd.push(d)}
+const dm=new THREE.MeshBasicMaterial({color:0xFFE066}),dg=new THREE.SphereGeometry(.055,8,6);
+const ND=110;const cDots=new THREE.InstancedMesh(dg,dm,ND);scene.add(cDots);
+let paused=false,showF=true,two=false,fR=50,Vi=220,th=0,w=0,ps=0,wf=0,sC=0,tt=0,hist=[],spd=25;
+const sm=.3,Kt=1.6,bf=.03,SAT=1.6,VN=220;
+const kSlow=()=>spd/100*.02;
+const fK=r=>2*r*sm/(sm*sm+r*r);
+const kField=()=>Math.min(SAT,(3/NT)*(50/fR)*(Vi/VN));
+const kCur=()=>(Vi/VN)*Math.pow(3/NT,2)*(50/fR);
+const torqueAt=(wm_,kB,ws)=>Kt*P*kB*kB*(fK(1-P*wm_/ws)+fK(-1-P*wm_/ws));
+build();
+let az=.45,el=.34,dist=12.5,front=false;const tgt=V(0,.5,.4);
+const clampD=d=>Math.min(20,Math.max(5,d));
+function camUp(){cam.position.set(tgt.x+dist*Math.cos(el)*Math.sin(az),tgt.y+dist*Math.sin(el),tgt.z+dist*Math.cos(el)*Math.cos(az));cam.lookAt(tgt)}
+const ptr=new Map();let p0=0,d0=0;
+cv.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===2){const[a,c]=[...ptr.values()];p0=Math.hypot(a.x-c.x,a.y-c.y)||1;d0=dist}});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(ptr.size===2){const[a,c]=[...ptr.values()];dist=clampD(d0*p0/(Math.hypot(a.x-c.x,a.y-c.y)||1))}else if(ptr.size===1){az-=(e.clientX-o.x)*.01;el=Math.min(1.2,Math.max(-.25,el+(e.clientY-o.y)*.01))}});
+const up=e=>ptr.delete(e.pointerId);window.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=clampD(dist*(1+e.deltaY*.001))},{passive:false});
+$('zI').onclick=()=>dist=clampD(dist*.82);$('zO').onclick=()=>dist=clampD(dist/.82);
+$('bV').onclick=()=>{front=!front;if(front){az=0;el=0;tgt.set(0,.4,0);dist=12}else{az=.45;el=.34;tgt.set(0,.5,.4);dist=12.5}$('bV').classList.toggle('on',front);$('bV').textContent=front?'Vista 3D':'Vista de frente'};
+function size(){const W=$('v3').clientWidth||380,h=Math.round(Math.min(W*.9,400));ren.setSize(W,h,false);cv.style.height=h+'px';cam.aspect=W/h;cam.updateProjectionMatrix()}
+size();window.addEventListener('resize',size);
+function drawWave(){if(!$('dW').open)return;const dpr=Math.min(window.devicePixelRatio||1,2),W=wv.clientWidth,h=150;if(!W)return;if(wv.width!==Math.round(W*dpr)){wv.width=Math.round(W*dpr);wv.height=h*dpr}
+const g=wv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,h);
+const cs=getComputedStyle(document.body),tc=cs.getPropertyValue('--text-secondary').trim()||'#bbb',lc=cs.getPropertyValue('--border-strong').trim()||'rgba(128,128,128,.4)';
+const x0=24,x1=W-8,ym=62,A=50,span=6,X=t=>x1-(tt-t)/span*(x1-x0),Y=v=>ym-A*Math.max(-1,Math.min(1,v));
+g.strokeStyle=lc;g.lineWidth=1;g.beginPath();g.moveTo(x0,ym);g.lineTo(x1,ym);g.moveTo(x0,ym-A);g.lineTo(x0,ym+A);g.stroke();
+g.fillStyle=tc;g.font='12px sans-serif';g.textAlign='center';g.fillText('últimos 6 s en pantalla',(x0+x1)/2,ym+A+16);g.font='14px sans-serif';g.fillText('+',x0-12,ym-A+10);g.fillText('−',x0-12,ym+A-2);
+function line(k,col){if(hist.length<2)return;g.strokeStyle=col;g.lineWidth=2.2;g.beginPath();hist.forEach((p,i)=>{i?g.lineTo(X(p[0]),Y(p[k])):g.moveTo(X(p[0]),Y(p[k]))});g.stroke()}
+line(1,'#AFA9EC');line(2,'#97C459')}
+const tmp=V(),m4=new THREE.Matrix4(),gray=new THREE.Color(0x8a8780),red=new THREE.Color(0xE24B4A),blue=new THREE.Color(0x378ADD);
+let last=performance.now(),mt=0;
+function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;
+const kB=kField(),ws=2*Math.PI*fR*kSlow(),wsy=ws/P,ts=ws/(2*Math.PI*.25);let Te=0;
+if(!paused){const n=10,h=dt/n;for(let s=0;s<n;s++){ps+=ws*h;w+=(torqueAt(w,kB,ws)*ts*ts-bf*ts*w)*h;th+=w*h}
+tt+=dt;wf+=(w-wf)*Math.min(1,dt/1);sC+=1.6*(spd/25)*Math.min(2,kCur())*Math.sin(ps)*dt}
+Te=torqueAt(w,kB,ws);
+if(!paused){hist.push([tt,kB*Math.sin(ps)/SAT,Te/(1.2*P*SAT*SAT/2)]);while(hist.length&&hist[0][0]<tt-6)hist.shift()}
+rot.rotation.z=th;
+const B=kB*Math.sin(ps),aB=Math.abs(B)/SAT,n=2*P;
+for(let k=0;k<n;k++){const val=B*(k%2?-1:1),isS=val>0;shoes[k].color.copy(gray).lerp(isS?blue:red,Math.min(1,aB*1.6));sprites[k].material=isS?spS:spN;sprites[k].visible=aB>.08}
+fieldM.opacity=.08+.8*Math.min(1,aB);fcM.opacity=.08+.9*Math.min(1,aB);
+fCones.forEach(o=>{let d=o.dir.clone();if(P===1){if(B<0)d.negate()}else{const val=B*(o.k%2?-1:1);if(val<0)d.negate()}o.c.quaternion.setFromUnitVectors(V(0,1,0),d)});
+for(let i=0;i<ND;i++){at(pC,sC+i*pC.T/ND,tmp);m4.makeTranslation(tmp.x,tmp.y,tmp.z);cDots.setMatrixAt(i,m4)}cDots.instanceMatrix.needsUpdate=true;
+const oC=V(0,0,1.95);
+setArrow(aRes,oC,V(B>=0?1:-1,0,0),.2+1.2*Math.min(1,aB),P===1&&aB>.07);
+const tf=ps-Math.PI/2,tb=Math.PI/2-ps,hl_=.2+.6*Math.min(1,kB/SAT);
+for(let m=0;m<3;m++){const af=(tf+2*Math.PI*m)/P,ab=(tb+2*Math.PI*m)/P;setArrow(aFw[m],oC,V(Math.cos(af),Math.sin(af),0),hl_,two&&m<P);setArrow(aBw[m],oC,V(Math.cos(ab),Math.sin(ab),0),hl_,two&&m<P)}
+const rf=1-P*w/ws,rbk=-1-P*w/ws,fl=[[rf,tf],[rbk,tb]];
+for(let j=0;j<NB;j++){const ph=th+j*2*Math.PI/NB;let ib=0;fl.forEach(([r,t])=>{const g=r/Math.sqrt(sm*sm+r*r),psi=Math.atan(Math.abs(r)/sm);ib+=.5*kB*g*Math.cos(P*ph-t+Math.sign(r)*psi)});
+const F=ib*B*Math.cos(P*ph);const c=Math.cos(ph),s=Math.sin(ph),sg=Math.sign(F||1);
+setArrow(barA[j],V(.9*c,.9*s,0),V(-s*sg,c*sg,0),.2+.8*Math.min(1,Math.abs(F)/.6),showF&&Math.abs(F)>.04);
+const d=bd[j];d.position.set(.9*c,.9*s,1.33);d.visible=Math.abs(ib)>.05;d.material=ib>0?mO:mX}
+const aT=Math.abs(Te);arcG.visible=showF&&aT>.03;const sc=.6+.8*Math.min(1,aT/(1.2*P));arcG.scale.set(Te>=0?sc:-sc,sc,sc);
+camUp();ren.render(scene,cam);drawWave();
+if(now-mt>150){mt=now;const rpmReal=wf/(2*Math.PI)*60/kSlow(),sr=fR*60/P,sat=(3/NT)*(50/fR)*(Vi/VN)>SAT;
+$('mS').textContent=Math.round(sr)+' rpm';$('mP').textContent=2*P;
+$('mI').textContent=kCur().toFixed(2)+'×'+(sat?'+':'');$('mB').textContent=kB.toFixed(2)+'×'+(sat?' saturado':'');
+$('mT').textContent=(P*Math.pow(kB,2)).toFixed(1)+'×';
+$('mR').textContent=(Math.abs(rpmReal)<5?0:Math.round(Math.abs(rpmReal)/10)*10)+' rpm'+(Math.abs(rpmReal)<5?'':rpmReal>0?' ↺':' ↻');
+let st;if(Math.abs(w)<.004)st='Zumba, no arranca';else if(Math.abs(w)<.85*wsy&&Math.abs(Te)>.03&&Math.sign(Te)===Math.sign(w))st='Acelerando';else if(Math.abs(w)>=.85*wsy)st='Girando '+(w>0?'↺':'↻')+', un poco más lento que el campo';else st='Se frena';
+$('mE').textContent=st}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function slowLabel(){$('ok').textContent='1/'+Math.round(1/kSlow())}
+$('sk').oninput=e=>{const old=kSlow();spd=+e.target.value;w*=kSlow()/old;wf*=kSlow()/old;slowLabel()};
+$('sp').oninput=e=>{P=+e.target.value;$('op').textContent=P+' ('+2*P+' polos)';build()};
+$('sn').oninput=e=>{NT=+e.target.value;$('on').textContent=NT;build()};
+$('sf').oninput=e=>{fR=+e.target.value;$('of').textContent=fR+' Hz'};
+$('sv').oninput=e=>{Vi=+e.target.value;$('ov').textContent=Vi+' V'};
+$('bP').onclick=()=>{paused=!paused;$('bP').innerHTML=paused?'<i class="ti ti-player-play" aria-hidden="true"></i> Seguir':'<i class="ti ti-player-pause" aria-hidden="true"></i> Pausa'};
+$('bF').onclick=()=>{showF=!showF;$('bF').classList.toggle('on',showF)};
+$('bD').onclick=()=>{two=!two;$('bD').classList.toggle('on',two)};
+const push=d=>{const wsy=2*Math.PI*fR*kSlow()/P;w+=d*.4*wsy};
+$('bL').onclick=()=>push(1);$('bRr').onclick=()=>push(-1);$('bX').onclick=()=>{w=0;wf=0};
+$('tC').onclick=()=>{tC=!tC;setOp([coreM],tC,.22);$('tC').classList.toggle('on',tC)};
+$('tS').onclick=()=>{tS=!tS;setOp([steel,...shoes],tS);$('tS').classList.toggle('on',tS)};
+$('tB').onclick=()=>{tB=!tB;setOp([cu],tB);$('tB').classList.toggle('on',tB)};
+slowLabel();
+</script>
+</main>
+</body>
+</html>
