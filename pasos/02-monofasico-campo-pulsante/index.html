@@ -18,12 +18,12 @@
 <p id="vt" style="margin:0;font-weight:500"></p>
 <p id="vd" style="margin:0 0 8px;font-size:14px;color:var(--text-secondary)"></p>
 <p style="margin:0 0 8px;font-size:13px"><a id="op" href="#">Abrir esta versión sola</a></p>
-<iframe id="fr" title="Versión seleccionada" style="width:100%;height:1500px;border:0;display:block"></iframe>
+<iframe id="fr" title="Versión seleccionada" style="width:100%;height:1100px;border:0;display:block"></iframe>
 <script>
 const V=[{"f": "v1-una-bobina.html", "t": "v1 · Una bobina", "d": "Campo que pulsa, jaula de ardilla y empujón."}, {"f": "v2-espiras.html", "t": "v2 · Espiras", "d": "Más espiras dan menos campo con la tensión fija."}, {"f": "v3-cables-sin-cruce.html", "t": "v3 · Cables sin cruce", "d": "Corrección de los cables de la bobina derecha."}, {"f": "v4-pares-de-polos.html", "t": "v4 · Pares de polos", "d": "2, 4 o 6 polos: más polos, menos rpm y más fuerza."}, {"f": "v5-velocidad-reproduccion.html", "t": "v5 · Velocidad de reproducción", "d": "Cámara lenta, frecuencia y rpm reales."}, {"f": "v6-tension-en-volts.html", "t": "v6 · Tensión en volts", "d": "V<sub>i</sub> de 90 a 240 V."}, {"f": "v7-bobinado-en-ranuras.html", "t": "v7 · Bobinado en ranuras", "d": "Estator real con ranuras, una bobina por vez, bornera y puentes, jaula con barras inclinadas."}, {"f": "v8-rotor-real.html", "t": "v8 · Rotor real", "d": "Rotor con paquete de chapas, jaula de aluminio fundido con aletas y eje con rulemanes; vistas completo, solo jaula y solo chapas (versión final)."}];
 const s=document.getElementById('sv'),fr=document.getElementById('fr');
 function show(){const v=V[s.value-1];document.getElementById('vt').innerHTML=v.t+' <span style="color:var(--text-secondary);font-weight:400">('+s.value+' de '+V.length+')</span>';document.getElementById('vd').innerHTML=v.d;document.getElementById('op').href=v.f;fr.src=v.f}
-fr.addEventListener('load',()=>{try{const d=fr.contentDocument;d.querySelector('header.top').style.display='none';const fit=()=>{fr.style.height=(d.documentElement.scrollHeight+20)+'px'};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});
+fr.addEventListener('load',()=>{try{const d=fr.contentDocument;d.querySelector('header.top').style.display='none';const fit=()=>{fr.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});
 s.oninput=show;document.getElementById('pv').onclick=()=>{if(s.value>1){s.value--;show()}};document.getElementById('nx').onclick=()=>{if(s.value<V.length){s.value++;show()}};
 show();
 </script>

@@ -12,18 +12,18 @@
 <header class="top"><h1>Paso 1 · Tu motor de continua con alterna</h1><a href="../../index.html" style="font-size:14px">Índice</a></header>
 <div style="display:flex;align-items:center;gap:10px;margin:8px 0">
 <button id="pv" aria-label="Versión anterior"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
-<input type="range" id="sv" min="1" max="3" step="1" value="3" style="flex:1">
+<input type="range" id="sv" min="1" max="1" step="1" value="1" style="flex:1">
 <button id="nx" aria-label="Versión siguiente"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
 </div>
 <p id="vt" style="margin:0;font-weight:500"></p>
 <p id="vd" style="margin:0 0 8px;font-size:14px;color:var(--text-secondary)"></p>
 <p style="margin:0 0 8px;font-size:13px"><a id="op" href="#">Abrir esta versión sola</a></p>
-<iframe id="fr" title="Versión seleccionada" style="width:100%;height:1500px;border:0;display:block"></iframe>
+<iframe id="fr" title="Versión seleccionada" style="width:100%;height:1100px;border:0;display:block"></iframe>
 <script>
-const V=[{"f": "v1-con-bornes.html", "t": "v1 · Con + y −", "d": "Primera versión: continua con delgas contra alterna con anillos."}, {"f": "v2-puntas-a-delgas.html", "t": "v2 · Puntas a su delga", "d": "Sin + y −; cada punta de la espira conectada a su anillo o delga."}, {"f": "v3-final.html", "t": "v3 · Final", "d": "Vuelven + y −; delgas sin buje para ver las soldaduras."}];
+const V=[{"f": "v1-final.html", "t": "v1 · Final", "d": "Espira entre imanes con + y −; delgas sin buje para ver las soldaduras."}];
 const s=document.getElementById('sv'),fr=document.getElementById('fr');
 function show(){const v=V[s.value-1];document.getElementById('vt').innerHTML=v.t+' <span style="color:var(--text-secondary);font-weight:400">('+s.value+' de '+V.length+')</span>';document.getElementById('vd').innerHTML=v.d;document.getElementById('op').href=v.f;fr.src=v.f}
-fr.addEventListener('load',()=>{try{const d=fr.contentDocument;d.querySelector('header.top').style.display='none';const fit=()=>{fr.style.height=(d.documentElement.scrollHeight+20)+'px'};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});
+fr.addEventListener('load',()=>{try{const d=fr.contentDocument;d.querySelector('header.top').style.display='none';const fit=()=>{fr.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});
 s.oninput=show;document.getElementById('pv').onclick=()=>{if(s.value>1){s.value--;show()}};document.getElementById('nx').onclick=()=>{if(s.value<V.length){s.value++;show()}};
 show();
 </script>

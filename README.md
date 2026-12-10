@@ -18,9 +18,7 @@ assets/base.css                 Tema oscuro y estilos comunes
 pasos/
   01-puente-motor-cc-con-alterna/
     index.html                  Visor con deslizable
-    v1-con-bornes.html
-    v2-puntas-a-delgas.html
-    v3-final.html
+    v1-final.html
   02-monofasico-campo-pulsante/
     index.html
     v1-una-bobina.html
@@ -51,7 +49,7 @@ Cada versión es una página independiente. Tiene su explicación en un desplega
 
 ## Pasos
 
-### Paso 1 · Tu motor de continua con alterna (3 versiones)
+### Paso 1 · Tu motor de continua con alterna (1 versión)
 
 Una espira entre un imán N y uno S, alimentada desde una fuente.
 
@@ -59,11 +57,9 @@ Una espira entre un imán N y uno S, alimentada desde una fuente.
 - **Alterna con anillos:** la fuerza cambia de sentido con la red, así que la espira solo tiembla. Si se la empuja, se frena.
 - **Llevar a sincrónica:** si gira justo a la velocidad de la red, sigue girando. Es el motor sincrónico, que no arranca solo, y por eso hace falta el de inducción.
 
-Versiones:
+Versión:
 
-1. Con + y −.
-2. Sin + y −, con cada punta de la espira conectada a su anillo o delga.
-3. Final: vuelven el + y el −, y las delgas van sin buje para que se vean las soldaduras.
+1. **Final:** con + y −, y las delgas van sin buje para que se vean las soldaduras.
 
 ### Paso 2 · Monofásico de inducción: el campo pulsa (8 versiones)
 
