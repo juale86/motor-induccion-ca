@@ -49,7 +49,7 @@ summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
 <div class="row"><label for="sl">Carga</label><input type="range" id="sl" min="0" max="200" step="5" value="50" style="flex:1"><output id="ol">50 %</output></div>
 <div class="row"><label for="sk">Velocidad</label><input type="range" id="sk" min="5" max="100" step="5" value="25" style="flex:1"><output id="ok">1/200</output></div>
 <div class="row"><label for="sp">Pares de polos</label><input type="range" id="sp" min="1" max="3" step="1" value="2" style="flex:1"><output id="op">2 (4 polos)</output></div>
-<div class="row"><label for="sn">Espiras</label><input type="range" id="sn" min="1" max="5" step="1" value="3" style="flex:1"><output id="on">3</output></div>
+<div class="row"><label for="sn">Espiras</label><input type="range" id="sn" min="1" max="5" step="1" value="1" style="flex:1"><output id="on">1</output></div>
 <div class="row"><label for="sf">Frecuencia</label><input type="range" id="sf" min="10" max="60" step="5" value="50" style="flex:1"><output id="of">50 Hz</output></div>
 <div class="row"><label for="sv">V<sub>i</sub></label><input type="range" id="sv" min="90" max="240" step="5" value="220" style="flex:1"><output id="ov">220 V</output></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
@@ -99,7 +99,7 @@ summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
 <div class="lg"><span class="sw" style="background:#F0997B"></span>Freno y par de carga</div>
 <div class="lg"><span class="sw" style="background:#3C3489"></span>Fuente (red)</div>
 <div class="lg"><span class="sw" style="background:#FFE066;border-radius:50%"></span>Corriente</div>
-<div class="lg"><span class="sw" style="background:#AFA9EC"></span>Campo que pulsa</div>
+<div class="lg"><span class="sw" style="background:#8E6CEF"></span>Campo que pulsa</div>
 <div class="lg"><span class="sw" style="background:#5DCAA5"></span>Mitad que gira ↺</div>
 <div class="lg"><span class="sw" style="background:#ED93B1"></span>Mitad que gira ↻</div>
 <div class="lg"><span class="sw" style="background:#97C459"></span>Fuerzas y par motor</div>
@@ -146,7 +146,7 @@ const src=new THREE.Mesh(new THREE.BoxGeometry(.7,.6,.5),new THREE.MeshStandardM
 const spN=new THREE.SpriteMaterial({map:circTex('N','#E24B4A','#ffffff'),depthTest:false}),spS=new THREE.SpriteMaterial({map:circTex('S','#378ADD','#ffffff'),depthTest:false});
 const fieldM=new THREE.LineBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.6}),fcM=new THREE.MeshBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.7});
 const coneG=new THREE.ConeGeometry(.06,.18,8);
-let P=2,NT=3,poleG=new THREE.Group(),fieldG=new THREE.Group(),shoes=[],sprites=[],fCones=[],pC=null;stator.add(poleG);scene.add(fieldG);
+let P=2,NT=1,poleG=new THREE.Group(),fieldG=new THREE.Group(),shoes=[],sprites=[],fCones=[],pC=null;stator.add(poleG);scene.add(fieldG);
 const zA=1.6,zB=1.9,zC=2.2;
 function clearG(g){g.traverse(o=>{if(o.geometry&&o.geometry!==coneG)o.geometry.dispose()});while(g.children.length)g.remove(g.children[0])}
 function build(){clearG(poleG);clearG(fieldG);sprites.forEach(s=>scene.remove(s));shoes=[];sprites=[];fCones=[];
@@ -184,7 +184,7 @@ const brakeM=M(0x8a8780,{roughness:.8});const brake=new THREE.Mesh(new THREE.Box
 const brkArm=new THREE.Mesh(new THREE.BoxGeometry(.12,.9,.12),M(0x5F5E5A));brkArm.position.set(0,1.25,-2.3);scene.add(brkArm);
 function arrow(c,r,hr,hl){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35});const s=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,10),m),h=new THREE.Mesh(new THREE.ConeGeometry(hr,hl,14),m);g.add(s,h);g.userData={s,h,hl};scene.add(g);return g}
 function setArrow(g,o,dir,len,vis){const{s,h,hl}=g.userData;g.position.copy(o);g.quaternion.setFromUnitVectors(V(0,1,0),dir.clone().normalize());const L=Math.max(len-hl,.01);s.scale.y=L;s.position.y=L/2;h.position.y=L+hl/2;g.visible=vis}
-const aRes=arrow(0xAFA9EC,.07,.17,.32);const aFw=[0,1,2].map(()=>arrow(0x5DCAA5,.045,.12,.24)),aBw=[0,1,2].map(()=>arrow(0xED93B1,.045,.12,.24));
+const aRes=arrow(0x8E6CEF,.07,.17,.32);const aFw=[0,1,2].map(()=>arrow(0x5DCAA5,.045,.12,.24)),aBw=[0,1,2].map(()=>arrow(0xED93B1,.045,.12,.24));
 const barA=[];for(let j=0;j<NB;j++)barA.push(arrow(0x97C459,.03,.08,.16));
 function arcArrow(col,r0,z){const g=new THREE.Group();scene.add(g);const m=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.35});const ar=1.4;g.add(new THREE.Mesh(new THREE.TorusGeometry(r0,.05,8,32,ar),m));const cn=new THREE.Mesh(new THREE.ConeGeometry(.13,.28,14),m);cn.position.set(r0*Math.cos(ar),r0*Math.sin(ar),0);cn.quaternion.setFromUnitVectors(V(0,1,0),V(-Math.sin(ar),Math.cos(ar),0));g.add(cn);g.position.z=z;g.rotation.z=.5;return g}
 const arcG=arcArrow(0x97C459,.55,1.75),arcL=arcArrow(0xF0997B,.85,-2.6);
@@ -197,8 +197,8 @@ let paused=false,showF=true,two=false,locked=false,fR=50,Vi=220,Lp=50,th=0,w=0,p
 const SAT=1.6,J=.004;
 const kSlow=()=>spd/100*.02;
 const cx=(a,b)=>({re:a,im:b}),cadd=(a,b)=>cx(a.re+b.re,a.im+b.im),cmul=(a,b)=>cx(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),cdiv=(a,b)=>{const d=b.re*b.re+b.im*b.im;return cx((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)},cabs=a=>Math.hypot(a.re,a.im),par=(a,b)=>cdiv(cmul(a,b),cadd(a,b));
-function flux(Vv,fv,nt){return (Vv/220)*(50/fv)*(3/nt)}
-function circ(s,Vv,fv,nt,pp){const a=(nt/3)**2,fr=fv/50,phi=flux(Vv,fv,nt),sat=phi>1.1?Math.pow(1.1/phi,4):1;
+function flux(Vv,fv,nt){return (Vv/220)*(50/fv)*(1/nt)}
+function circ(s,Vv,fv,nt,pp){const a=(nt/1)**2,fr=fv/50,phi=flux(Vv,fv,nt),sat=phi>1.1?Math.pow(1.1/phi,4):1;
 const R1=2.5*a,X1=3.5*a*fr,R2=4*a,X2=2.5*a*fr,Xm=90*a*fr*sat;
 const sf=Math.abs(s)<1e-4?(s<0?-1e-4:1e-4):s,sb0=2-s,sb=Math.abs(sb0)<1e-4?1e-4:sb0;
 const jXm=cx(0,Xm),Z2f=cx(R2/sf,X2),Z2b=cx(R2/sb,X2);

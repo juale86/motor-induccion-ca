@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paso 2 · Monofásico de inducción: el campo pulsa · v5 Velocidad de reproducción</title>
+<title>Paso 2 · Monofásico de inducción: el campo pulsa · v3 Bobinado en ranuras</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="../../assets/base.css">
 </head>
 <body>
 <main>
-<header class="top"><h1>Paso 2 · Monofásico de inducción: el campo pulsa · v5 Velocidad de reproducción</h1><nav style="display:flex;gap:12px;font-size:14px"><a href="index.html">Visor</a><a href="../../index.html">Índice</a></nav></header>
-<h2 class="sr-only">Motor monofásico de inducción sin capacitor con pares de polos, espiras, frecuencia real, tensión de entrada en volts y velocidad de reproducción.</h2>
+<header class="top"><h1>Paso 2 · Monofásico de inducción: el campo pulsa · v3 Bobinado en ranuras</h1><nav style="display:flex;gap:12px;font-size:14px"><a href="index.html">Visor</a><a href="../../index.html">Índice</a></nav></header>
+<h2 class="sr-only">Motor monofásico de inducción con el bobinado en ranuras: alambres, papel aislante y cuña, bobinas en serie con bornera, opción para ver una sola bobina y jaula con barras inclinadas.</h2>
 <style>
 .mc{background:var(--bg-neutral);border-radius:var(--radius);padding:8px 12px}
 .mc p{margin:0}
@@ -27,6 +27,9 @@ button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(
 .cap{font-size:13px;color:var(--text-secondary)}
 details{border:0.5px solid var(--border-strong);border-radius:var(--radius);padding:8px 12px;margin-top:10px}
 summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}50%{box-shadow:0 0 12px 3px rgba(255,224,102,.55);border-color:#FFE066}}
+button.hint{animation:pulso 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){button.hint{animation:none;border-color:#FFE066}}
 </style>
 <div id="v3" style="width:100%"><canvas id="cv" style="width:100%;display:block;touch-action:pan-y"></canvas></div>
 <div class="bt">
@@ -45,11 +48,15 @@ summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
 <div class="bt"><span class="cap">Ver a través:</span>
 <button id="tC" class="on">Núcleo rotor</button><button id="tS">Estator</button><button id="tB">Bobinas</button>
 </div>
+<div class="bt"><span class="cap">Estator:</span>
+<button id="mR1">Ranuras</button><button id="mP1" class="on">Polos salientes</button>
+</div>
+<div class="bt" id="oneRow"><button id="b1">Una bobina</button><button id="bPv" aria-label="Bobina anterior"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><button id="bNx" aria-label="Bobina siguiente"><i class="ti ti-chevron-right" aria-hidden="true"></i></button><span class="cap" id="oneLb">Todas las bobinas</span></div>
 <div class="row"><label for="sk">Velocidad</label><input type="range" id="sk" min="5" max="100" step="5" value="25" style="flex:1"><output id="ok">1/200</output></div>
 <div class="row"><label for="sp">Pares de polos</label><input type="range" id="sp" min="1" max="3" step="1" value="1" style="flex:1"><output id="op">1 (2 polos)</output></div>
-<div class="row"><label for="sn">Espiras</label><input type="range" id="sn" min="1" max="5" step="1" value="3" style="flex:1"><output id="on">3</output></div>
+<div class="row"><label for="sn">Espiras por bobina</label><input type="range" id="sn" min="1" max="5" step="1" value="1" style="flex:1"><output id="on">1</output></div>
 <div class="row"><label for="sf">Frecuencia</label><input type="range" id="sf" min="10" max="60" step="5" value="50" style="flex:1"><output id="of">50 Hz</output></div>
-<div class="row"><label for="sv">Tensión</label><input type="range" id="sv" min="40" max="100" step="5" value="100" style="flex:1"><output id="ov">100 %</output></div>
+<div class="row"><label for="sv">V<sub>i</sub></label><input type="range" id="sv" min="90" max="240" step="5" value="220" style="flex:1"><output id="ov">220 V</output></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
 <div class="mc"><p class="ml">Vel. sincrónica</p><p class="mv" id="mS">3000 rpm</p></div>
 <div class="mc"><p class="ml">Vel. rotor</p><p class="mv" id="mR">0 rpm</p></div>
@@ -66,24 +73,33 @@ summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
 <span class="lg"><span class="sw" style="background:#97C459"></span>Fuerza de giro neta</span>
 </div>
 </details>
-<details class="expl"><summary>Explicación</summary><div style="font-size:15px;line-height:1.6;color:var(--text-primary)"><p>Se ordenan los tiempos.</p>
+<details class="expl"><summary>Explicación</summary><div style="font-size:15px;line-height:1.6;color:var(--text-primary)"><p>Así está hecho un estator real: un anillo de chapas apiladas con <b>ranuras</b> (acá 24), sin polos salientes. El botón "Estator" deja comparar con los polos salientes sobre el mismo rotor y la misma física.</p>
 <ul>
-<li><b>Velocidad:</b> velocidad de reproducción. 1/200 quiere decir que un segundo real dura 200 en pantalla. Frena todo junto: campo, rotor, puntos y fuerzas.</li>
-<li><b>Frecuencia en Hz reales</b> (10 a 60, con 50 por defecto) y velocidades en rpm reales.</li>
-<li><b>Relación V/f:</b> con la misma tensión, si se baja la frecuencia suben el campo y la corriente. A 25 Hz ya se satura. Por eso los variadores bajan la tensión junto con la frecuencia.</li>
-<li>Los puntos amarillos solo indican sentido y cantidad de corriente: los electrones reales avanzan fracciones de milímetro por segundo.</li>
+<li><b>Cada bobina es un rectángulo</b>, como tu espira del motor de continua: dos lados largos metidos en dos ranuras separadas (más o menos un polo) y dos lados cortos afuera del paquete, adelante y atrás. Esos lados cortos son las <b>cabezas de bobina</b>.</li>
+<li><b>Una bobina y ‹ ›:</b> muestra una sola bobina resaltada (el estator se hace transparente) y deja pasar de una a otra. Alrededor de cada polo hay varias, de distinto ancho, una dentro de otra: <b>bobinado concéntrico</b>.</li>
+<li><b>Espiras por bobina:</b> el deslizable dice cuántas vueltas tiene cada bobina. Las bobinas de un polo van en serie y sus espiras se suman: con 2 polos hay 4 bobinas por polo, así que con 1 espira por bobina cada polo tiene 4 vueltas de cobre. En un motor real, las espiras que con polos salientes irían en una sola bobina se reparten entre las bobinas concéntricas del polo; el modelo calcula el mismo campo en los dos estatores para poder compararlos.</li>
+<li><b>Dentro de cada ranura:</b> alambres de cobre (tantos como espiras; en un motor real son decenas), <b>papel aislante</b> que separa el cobre de las chapas y <b>cuña</b> que cierra la boca de la ranura.</li>
+<li><b>Recorrido de la corriente:</b> fuente (red) → <b>bornera</b> → cable → todas las bobinas de un polo bobinadas de un solo tramo → <b>puente</b> al grupo del polo siguiente → … → cable de vuelta a la bornera.</li>
+<li><b>Los polos los arma la corriente:</b> N y S aparecen donde el campo es más fuerte. En vista de frente se ve el patrón ⊗/⊙ repartido en las ranuras. El campo es el mismo que con polos salientes, pero más parejo (más parecido a una senoidal).</li>
+<li><b>Un tercio de las ranuras queda vacío:</b> ahí va el bobinado auxiliar, a 90°, que llega con el capacitor.</li>
+<li><b>Jaula de ardilla:</b> barras y anillos de aluminio inyectado en una sola colada, dentro de un paquete de chapas, con el eje en el centro. Las barras van <b>inclinadas</b> para que el motor haga menos ruido y no se "enganche". En motores grandes las barras son de cobre soldadas a los anillos.</li>
 </ul></div></details>
 <details><summary>Leyenda de colores</summary>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:8px">
 <div class="lg"><span class="sw" style="background:#8a8780"></span>Estator (hierro)</div>
 <div class="lg"><span class="sw" style="background:#D0743C"></span>Bobinas (cobre)</div>
+<div class="lg"><span class="sw" style="background:#F5A06B"></span>Bobina elegida</div>
 <div class="lg"><span class="sw" style="background:#E24B4A"></span>Polo norte ahora</div>
 <div class="lg"><span class="sw" style="background:#378ADD"></span>Polo sur ahora</div>
 <div class="lg"><span class="sw" style="background:#5F5E5A"></span>Núcleo del rotor</div>
 <div class="lg"><span class="sw" style="background:#D3D1C7"></span>Jaula (aluminio)</div>
 <div class="lg"><span class="sw" style="background:#3C3489"></span>Fuente (red)</div>
+<div class="lg"><span class="sw" style="background:#2C2C2A;border:1px solid #D9A441"></span>Bornera</div>
+<div class="lg"><span class="sw" style="background:#E8DDB5"></span>Papel aislante de ranura</div>
+<div class="lg"><span class="sw" style="background:#5C4A32"></span>Cuña de ranura</div>
+<div class="lg"><span class="sw" style="background:#8a8780"></span>Cables y puentes</div>
 <div class="lg"><span class="sw" style="background:#FFE066;border-radius:50%"></span>Corriente</div>
-<div class="lg"><span class="sw" style="background:#AFA9EC"></span>Campo que pulsa</div>
+<div class="lg"><span class="sw" style="background:#8E6CEF"></span>Campo que pulsa</div>
 <div class="lg"><span class="sw" style="background:#5DCAA5"></span>Mitad que gira ↺</div>
 <div class="lg"><span class="sw" style="background:#ED93B1"></span>Mitad que gira ↻</div>
 <div class="lg"><span class="sw" style="background:#97C459"></span>Fuerzas en barras y neta</div>
@@ -115,7 +131,8 @@ else{g.font='500 76px sans-serif';g.textAlign='center';g.textBaseline='middle';g
 return new THREE.CanvasTexture(c)}
 function srcTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#3C3489';g.fillRect(0,0,128,128);g.strokeStyle='#EEEDFE';g.lineWidth=9;g.lineCap='round';g.beginPath();g.arc(64,64,44,0,7);g.stroke();g.beginPath();for(let x=0;x<=56;x++){const px=36+x,py=64-18*Math.sin(x/56*2*Math.PI);x?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();return new THREE.CanvasTexture(c)}
 const steel=M(0x8a8780,{metalness:.5,roughness:.5,transparent:true});
-const cu=M(0xD0743C,{metalness:.55,roughness:.35,transparent:true});
+const linerM=M(0xE8DDB5,{roughness:.9,transparent:true,opacity:.55,depthWrite:false}),wedgeM=M(0x5C4A32,{roughness:.8}),brassM=M(0xD9A441,{metalness:.7,roughness:.3});
+const cu=M(0xD0743C,{metalness:.55,roughness:.35,transparent:true}),cuHi=M(0xF5A06B,{metalness:.4,roughness:.3,emissive:0xD85A30,emissiveIntensity:.45});
 const coreM=M(0x5F5E5A,{metalness:.5,roughness:.5,transparent:true,opacity:.22,depthWrite:false});
 const alu=M(0xD3D1C7,{metalness:.6,roughness:.35});
 const wm=M(0x8a8780);
@@ -130,10 +147,11 @@ const src=new THREE.Mesh(new THREE.BoxGeometry(.7,.6,.5),new THREE.MeshStandardM
 const spN=new THREE.SpriteMaterial({map:circTex('N','#E24B4A','#ffffff'),depthTest:false}),spS=new THREE.SpriteMaterial({map:circTex('S','#378ADD','#ffffff'),depthTest:false});
 const fieldM=new THREE.LineBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.6}),fcM=new THREE.MeshBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.7});
 const coneG=new THREE.ConeGeometry(.06,.18,8);
-let P=1,NT=3,poleG=new THREE.Group(),fieldG=new THREE.Group(),shoes=[],sprites=[],fCones=[],pC=null;stator.add(poleG);scene.add(fieldG);
+let SM='P',one=false,oneIdx=0,coilObjs=[],wiresG=null,slotLoops=[],slotDiscs=[],P=1,NT=1,poleG=new THREE.Group(),fieldG=new THREE.Group(),shoes=[],sprites=[],fCones=[],pC=null;stator.add(poleG);scene.add(fieldG);
 const zA=1.6,zB=1.9,zC=2.2;
 function clearG(g){g.traverse(o=>{if(o.geometry&&o.geometry!==coneG)o.geometry.dispose()});while(g.children.length)g.remove(g.children[0])}
-function build(){clearG(poleG);clearG(fieldG);sprites.forEach(s=>scene.remove(s));shoes=[];sprites=[];fCones=[];
+function build(){clearG(poleG);clearG(fieldG);sprites.forEach(s=>scene.remove(s));shoes=[];sprites=[];fCones=[];slotLoops=[];slotDiscs=[];coilObjs=[];wiresG=null;yoke.visible=SM!=='R';src.position.set(0,3.0,1.9);const n=2*P;
+if(SM==='R'){buildSlots()}else{
 const n=2*P,aw=P===1?.35:.25,swh=P===1?.75:(P===2?.55:.4),cw=aw+.15;const starts=[],ends=[],coils=[];
 for(let k=0;k<n;k++){const phi=k*Math.PI/P;
 const arm=new THREE.Mesh(new THREE.BoxGeometry(.75,2*aw,2.4),steel);arm.position.copy(rz(V(1.875,0,0),phi));arm.rotation.z=phi;poleG.add(arm);
@@ -148,22 +166,60 @@ const inL=[V(.3,3.0,zB),V(.3,2.75,zB),...arcPts(2.45,Math.PI/2,a0,zB,10),V(s0.x,
 for(let k=0;k<n;k++){path.push(...coils[k].slice(1));if(k<n-1){const e=ends[k],s=starts[k+1];let a1=ang(e),a2=ang(s);while(a2<a1)a2+=2*Math.PI;const lk=[e,V(e.x,e.y,zA),...arcPts(2.35,a1,a2,zA,8),V(s.x,s.y,zA),s];poly(lk,.035,wm,poleG);path.push(...lk.slice(1))}}
 const eN=ends[n-1];let a1=ang(eN);if(a1<0)a1+=2*Math.PI;let a2=Math.PI/2;if(Math.abs(a1-a2)>Math.abs(a1-(a2+2*Math.PI)))a2+=2*Math.PI;
 const ret=[eN,V(eN.x,eN.y,zC),...arcPts(2.55,a1,a2,zC,14),V(-.3,2.75,zC),V(-.3,3.0,zC)];poly(ret,.035,wm,poleG);path.push(...ret.slice(1),V(.3,3.0,zB));
-pC=mkP(path);
+pC=mkP(path)}
 if(P===1){for(const y of[-.6,-.3,0,.3,.6]){fieldG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(-1.05,y,0),V(1.05,y,0)]),fieldM));for(const x of[-.5,.5]){const c=new THREE.Mesh(coneG,fcM);c.position.set(x,y,0);fieldG.add(c);fCones.push({c,dir:V(1,0,0),k:1})}}}
 else{for(let k=0;k<n;k++){const a=k*Math.PI/P,b=(k+1)*Math.PI/P,mid=(a+b)/2,cd=Math.cos((b-a)/2);
 for(const d of[.42,.62,.82]){const Cr=2*d-cd,p0=V(Math.cos(a),Math.sin(a),0),p2=V(Math.cos(b),Math.sin(b),0),c1=V(Cr*Math.cos(mid),Cr*Math.sin(mid),0);
 const curve=new THREE.QuadraticBezierCurve3(p0,c1,p2);fieldG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(24)),fieldM));
 const c=new THREE.Mesh(coneG,fcM);c.position.copy(curve.getPoint(.5));fieldG.add(c);fCones.push({c,dir:curve.getTangent(.5).normalize(),k})}}}}
+
+function buildSlots(){const Ns=24,r0=1.1,rs=1.75,hw=.075,step=2*Math.PI/Ns;
+const sh2=new THREE.Shape();sh2.absarc(0,0,2.6,0,Math.PI*2,false);const hp=[],V2=(r,a)=>new THREE.Vector2(r*Math.cos(a),r*Math.sin(a));
+for(let k=0;k<Ns;k++){const c=(k+.5)*step,a0=c-step+hw/r0,a1=c-hw/r0;for(let t=1;t<4;t++)hp.push(V2(r0,a0+(a1-a0)*t/4));hp.push(V2(r0,c-hw/r0),V2(rs,c-hw/rs),V2(rs,c+hw/rs),V2(r0,c+hw/r0))}
+const hole=new THREE.Path();hole.setFromPoints(hp);sh2.holes.push(hole);
+const lam=new THREE.Mesh(new THREE.ExtrudeGeometry(sh2,{depth:2.4,bevelEnabled:false,curveSegments:64}),steel);lam.position.z=-1.2;poleG.add(lam);
+const n=2*P;for(let k=0;k<n;k++){const phi=k*Math.PI/P;const sp=new THREE.Sprite(spN);sp.scale.set(.36,.36,1);sp.renderOrder=5;sp.position.copy(rz(V(1.25,0,1.45),phi));scene.add(sp);sprites.push(sp)}
+const rc=rs-.32,main=[];for(let k=0;k<Ns;k++){const c=(k+.5)*step;if(Math.abs(Math.sin(P*c))>.5)main.push(c)}
+const wG=new THREE.CylinderGeometry(.042,.042,2.44,10);
+main.forEach(c=>{const ln=new THREE.Mesh(new THREE.BoxGeometry(rs-1.2,.145,2.42),linerM);ln.position.copy(rz(V((rs+1.2)/2,0,0),c));ln.rotation.z=c;poleG.add(ln);
+const wd=new THREE.Mesh(new THREE.BoxGeometry(.07,.15,2.42),wedgeM);wd.position.copy(rz(V(1.16,0,0),c));wd.rotation.z=c;poleG.add(wd);
+});
+const slotStuff=c=>{const g=new THREE.Group();for(let t=0;t<NT;t++){const r=rs-.08-t*.105,wi=new THREE.Mesh(wG,cu);wi.rotation.x=Math.PI/2;wi.position.copy(rz(V(r,0,0),c));g.add(wi)}const d=new THREE.Mesh(dG,mX);d.position.copy(rz(V(rc,0,1.25),c));g.add(d);slotDiscs.push({d,sg:Math.sign(Math.sin(P*c))});return g};
+const ZJ=1.85,RJ=2.3,pt=(r,a,z)=>V(r*Math.cos(a),r*Math.sin(a),z);
+const arcB=(a,b,zs,lev,uEnd)=>{const p=[];const N=10;for(let t=0;t<=N;t++){const u=t/N*(uEnd||1),r=rc+.22*Math.sin(Math.PI*u)*(.6+.25*lev),z=zs*(1.2+(.08+.07*lev)*Math.sin(Math.PI*u));p.push(pt(r,a+(b-a)*u,z))}return p};
+const groups={};
+main.forEach(c=>{const ci=Math.round(P*c/Math.PI),cc=ci*Math.PI/P;if(c<=cc)return;const m=2*cc-c,lev=Math.round((c-cc)/step-.5),sg=Math.sign(Math.sin(P*c));
+const pos=sg>0?c:m,neg=sg>0?m:c;
+const path=[pt(rc,neg,1.2),pt(rc,neg,-1.2),...arcB(neg,pos,-1,lev).slice(1),pt(rc,pos,1.2),...arcB(pos,neg,1,lev,.9).slice(1)];
+const cg=new THREE.Group();poleG.add(cg);cg.add(slotStuff(c),slotStuff(m));poly(path,.045,cu,cg);const key=((ci%(2*P))+2*P)%(2*P);(groups[key]=groups[key]||[]).push({path,lev,cg})});
+wiresG=new THREE.Group();poleG.add(wiresG);
+const ang=v=>{let a=Math.atan2(v.y,v.x);return a<0?a+2*Math.PI:a};
+const up=(v,r)=>{const a=ang(v);return[v,pt(Math.hypot(v.x,v.y),a,1.24),pt(r,a,1.24),pt(r,a,ZJ)]};
+const gl=Object.keys(groups).map(Number).sort((x,y)=>x-y).map(k=>{const cs=groups[k].sort((x,y)=>x.lev-y.lev);const gp=[];cs.forEach((cl,i)=>{coilObjs.push({cg:cl.cg,loop:mkP([...cl.path,cl.path[0]]),pole:k});if(i>0){const a=gp[gp.length-1],b=cl.path[0];const lk=[a,V(a.x,a.y,1.27),V(b.x,b.y,1.27),b];poly(lk,.035,cu,wiresG);gp.push(...lk.slice(1))}gp.push(...(i>0?cl.path.slice(1):cl.path))});return gp});
+const full=[];
+const bornL=V(-.18,2.72,ZJ),bornR=V(.18,2.72,ZJ);
+const g0=gl[0],aS=ang(g0[0]);const lead1=[bornL,pt(2.54,Math.PI/2+.07,ZJ),...arcPts(2.54,Math.PI/2+.07,aS,ZJ,14).slice(1),...up(g0[0],2.54).reverse()];
+poly(lead1,.035,wm,wiresG);full.push(...lead1);
+gl.forEach((gp,i)=>{full.push(...gp.slice(1));if(i<gl.length-1){const nx=gl[i+1],e=gp[gp.length-1],a1=ang(e),a2=ang(nx[0]);const jm=[...up(e,RJ),...arcPts(RJ,a1,a2<a1?a2+2*Math.PI:a2,ZJ,8).slice(1),...up(nx[0],RJ).reverse()];poly(jm,.035,wm,wiresG);full.push(...jm.slice(1))}});
+const gL=gl[gl.length-1],eL=gL[gL.length-1],aE=ang(eL);const lead2=[...up(eL,2.42),...arcPts(2.42,aE,Math.PI/2-.07+2*Math.PI,ZJ,14).slice(1),bornR];
+poly(lead2,.035,wm,wiresG);full.push(...lead2.slice(1));
+const bx=new THREE.Mesh(new THREE.BoxGeometry(.7,.32,.4),M(0x2C2C2A,{roughness:.7}));bx.position.set(0,2.85,ZJ);poleG.add(bx);
+for(const x of[-.18,.18]){const st=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.2,12),brassM);st.position.set(x,2.72,ZJ+.21);st.rotation.x=Math.PI/2;poleG.add(st)}
+const sw=[V(.18,2.72,ZJ),V(.18,3.3,ZJ)],sw2=[V(-.18,3.3,ZJ),V(-.18,2.72,ZJ)];poly(sw,.035,wm,wiresG);poly(sw2,.035,wm,wiresG);
+slotLoops=[{p:mkP([...sw2,...full.slice(1),...sw.slice(1),V(-.18,3.3,ZJ)]),sg:1}];src.visible=true;src.position.set(0,3.55,ZJ);applyOne()}
+function applyOne(){if(SM!=='R'||!coilObjs.length){$('oneLb').textContent=SM==='R'?'Todas las bobinas':'Solo con ranuras';$('b1').classList.remove('on');return}oneIdx=((oneIdx%coilObjs.length)+coilObjs.length)%coilObjs.length;
+coilObjs.forEach((o,i)=>{const on=!one||i===oneIdx;o.cg.visible=on;o.cg.traverse(m=>{if(m.isMesh&&m.material!==mX&&m.material!==mO)m.material=one&&i===oneIdx?cuHi:cu})});if(wiresG)wiresG.visible=!one;setOp([steel],one||tS);
+$('oneLb').textContent=one?'Bobina '+(oneIdx+1)+' de '+coilObjs.length+' · polo '+(coilObjs[oneIdx].pole+1):'Todas las bobinas';$('b1').classList.toggle('on',one)}
 const rot=new THREE.Group();scene.add(rot);
 const core=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,2.3,40),coreM);core.rotation.x=Math.PI/2;rot.add(core);
 const NB=18,rb=.9;
-for(let j=0;j<NB;j++){const a=j*2*Math.PI/NB;seg(V(rb*Math.cos(a),rb*Math.sin(a),-1.2),V(rb*Math.cos(a),rb*Math.sin(a),1.2),.065,alu,rot)}
+const SK=.8*2*Math.PI/NB;for(let j=0;j<NB;j++){const a=j*2*Math.PI/NB;seg(V(rb*Math.cos(a-SK/2),rb*Math.sin(a-SK/2),-1.2),V(rb*Math.cos(a+SK/2),rb*Math.sin(a+SK/2),1.2),.065,alu,rot)}
 for(const z of[-1.2,1.2]){const t=new THREE.Mesh(new THREE.TorusGeometry(rb,.1,10,48),alu);t.position.z=z;rot.add(t)}
 seg(V(0,0,-1.9),V(0,0,2.0),.08,M(0x9a9a9a,{metalness:.7,roughness:.3}),rot);
 const tick=new THREE.Mesh(new THREE.BoxGeometry(.08,.5,.06),M(0xFAC775));tick.position.set(0,.45,1.35);rot.add(tick);
 function arrow(c,r,hr,hl){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35});const s=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,10),m),h=new THREE.Mesh(new THREE.ConeGeometry(hr,hl,14),m);g.add(s,h);g.userData={s,h,hl};scene.add(g);return g}
 function setArrow(g,o,dir,len,vis){const{s,h,hl}=g.userData;g.position.copy(o);g.quaternion.setFromUnitVectors(V(0,1,0),dir.clone().normalize());const L=Math.max(len-hl,.01);s.scale.y=L;s.position.y=L/2;h.position.y=L+hl/2;g.visible=vis}
-const aRes=arrow(0xAFA9EC,.07,.17,.32);const aFw=[0,1,2].map(()=>arrow(0x5DCAA5,.045,.12,.24)),aBw=[0,1,2].map(()=>arrow(0xED93B1,.045,.12,.24));
+const aRes=arrow(0x8E6CEF,.07,.17,.32);const aFw=[0,1,2].map(()=>arrow(0x5DCAA5,.045,.12,.24)),aBw=[0,1,2].map(()=>arrow(0xED93B1,.045,.12,.24));
 const barA=[];for(let j=0;j<NB;j++)barA.push(arrow(0x97C459,.03,.08,.16));
 const arcG=new THREE.Group();scene.add(arcG);{const m=new THREE.MeshStandardMaterial({color:0x97C459,emissive:0x97C459,emissiveIntensity:.35});const ar=1.4,r0=.55;arcG.add(new THREE.Mesh(new THREE.TorusGeometry(r0,.05,8,32,ar),m));const cn=new THREE.Mesh(new THREE.ConeGeometry(.13,.28,14),m);cn.position.set(r0*Math.cos(ar),r0*Math.sin(ar),0);cn.quaternion.setFromUnitVectors(V(0,1,0),V(-Math.sin(ar),Math.cos(ar),0));arcG.add(cn);arcG.position.z=1.75;arcG.rotation.z=.5}
 const mX=new THREE.MeshBasicMaterial({map:circTex('x','#FFE066','#412402'),transparent:true,side:THREE.DoubleSide});
@@ -171,12 +227,13 @@ const mO=new THREE.MeshBasicMaterial({map:circTex('o','#FFE066','#412402'),trans
 const dG=new THREE.CircleGeometry(.085,20),bd=[];for(let j=0;j<NB;j++){const d=new THREE.Mesh(dG,mX);scene.add(d);bd.push(d)}
 const dm=new THREE.MeshBasicMaterial({color:0xFFE066}),dg=new THREE.SphereGeometry(.055,8,6);
 const ND=110;const cDots=new THREE.InstancedMesh(dg,dm,ND);scene.add(cDots);
-let paused=false,showF=true,two=false,fR=50,Vp=100,th=0,w=0,ps=0,wf=0,sC=0,tt=0,hist=[],spd=25;
+const NS=150,sDots=new THREE.InstancedMesh(dg,dm,NS);scene.add(sDots);
+let paused=false,showF=true,two=false,fR=50,Vi=220,th=0,w=0,ps=0,wf=0,sC=0,tt=0,hist=[],spd=25;
 const sm=.3,Kt=1.6,bf=.03,SAT=1.6,VN=220;
 const kSlow=()=>spd/100*.02;
 const fK=r=>2*r*sm/(sm*sm+r*r);
-const kField=()=>Math.min(SAT,(3/NT)*(50/fR))*(Vp/100);
-const kCur=()=>(Vp/100)*Math.pow(3/NT,2)*(50/fR);
+const kField=()=>Math.min(SAT,(1/NT)*(50/fR)*(Vi/VN));
+const kCur=()=>(Vi/VN)*Math.pow(1/NT,2)*(50/fR);
 const torqueAt=(wm_,kB,ws)=>Kt*P*kB*kB*(fK(1-P*wm_/ws)+fK(-1-P*wm_/ws));
 build();
 let az=.45,el=.34,dist=12.5,front=false;const tgt=V(0,.5,.4);
@@ -210,10 +267,13 @@ Te=torqueAt(w,kB,ws);
 if(!paused){hist.push([tt,kB*Math.sin(ps)/SAT,Te/(1.2*P*SAT*SAT/2)]);while(hist.length&&hist[0][0]<tt-6)hist.shift()}
 rot.rotation.z=th;
 const B=kB*Math.sin(ps),aB=Math.abs(B)/SAT,n=2*P;
-for(let k=0;k<n;k++){const val=B*(k%2?-1:1),isS=val>0;shoes[k].color.copy(gray).lerp(isS?blue:red,Math.min(1,aB*1.6));sprites[k].material=isS?spS:spN;sprites[k].visible=aB>.08}
+for(let k=0;k<n;k++){const val=B*(k%2?-1:1),isS=val>0;if(shoes[k])shoes[k].color.copy(gray).lerp(isS?blue:red,Math.min(1,aB*1.6));sprites[k].material=isS?spS:spN;sprites[k].visible=aB>.08}
+const iS=Math.sin(ps);slotDiscs.forEach(o=>{o.d.visible=Math.abs(iS)>.12;o.d.material=o.sg*iS>0?mO:mX});
 fieldM.opacity=.08+.8*Math.min(1,aB);fcM.opacity=.08+.9*Math.min(1,aB);
 fCones.forEach(o=>{let d=o.dir.clone();if(P===1){if(B<0)d.negate()}else{const val=B*(o.k%2?-1:1);if(val<0)d.negate()}o.c.quaternion.setFromUnitVectors(V(0,1,0),d)});
-for(let i=0;i<ND;i++){at(pC,sC+i*pC.T/ND,tmp);m4.makeTranslation(tmp.x,tmp.y,tmp.z);cDots.setMatrixAt(i,m4)}cDots.instanceMatrix.needsUpdate=true;
+cDots.visible=SM!=='R';sDots.visible=SM==='R';
+if(SM!=='R'){for(let i=0;i<ND;i++){at(pC,sC+i*pC.T/ND,tmp);m4.makeTranslation(tmp.x,tmp.y,tmp.z);cDots.setMatrixAt(i,m4)}cDots.instanceMatrix.needsUpdate=true}
+else if(slotLoops.length){const L=one&&coilObjs[oneIdx]?coilObjs[oneIdx].loop:slotLoops[0].p,nd=one?28:NS;sDots.count=nd;for(let i=0;i<nd;i++){at(L,sC*2.2+i*L.T/nd,tmp);m4.makeTranslation(tmp.x,tmp.y,tmp.z);sDots.setMatrixAt(i,m4)}sDots.instanceMatrix.needsUpdate=true}
 const oC=V(0,0,1.95);
 setArrow(aRes,oC,V(B>=0?1:-1,0,0),.2+1.2*Math.min(1,aB),P===1&&aB>.07);
 const tf=ps-Math.PI/2,tb=Math.PI/2-ps,hl_=.2+.6*Math.min(1,kB/SAT);
@@ -222,16 +282,16 @@ const rf=1-P*w/ws,rbk=-1-P*w/ws,fl=[[rf,tf],[rbk,tb]];
 for(let j=0;j<NB;j++){const ph=th+j*2*Math.PI/NB;let ib=0;fl.forEach(([r,t])=>{const g=r/Math.sqrt(sm*sm+r*r),psi=Math.atan(Math.abs(r)/sm);ib+=.5*kB*g*Math.cos(P*ph-t+Math.sign(r)*psi)});
 const F=ib*B*Math.cos(P*ph);const c=Math.cos(ph),s=Math.sin(ph),sg=Math.sign(F||1);
 setArrow(barA[j],V(.9*c,.9*s,0),V(-s*sg,c*sg,0),.2+.8*Math.min(1,Math.abs(F)/.6),showF&&Math.abs(F)>.04);
-const d=bd[j];d.position.set(.9*c,.9*s,1.33);d.visible=Math.abs(ib)>.05;d.material=ib>0?mO:mX}
+const d=bd[j];d.position.set(.9*Math.cos(ph+SK/2),.9*Math.sin(ph+SK/2),1.33);d.visible=Math.abs(ib)>.05;d.material=ib>0?mO:mX}
 const aT=Math.abs(Te);arcG.visible=showF&&aT>.03;const sc=.6+.8*Math.min(1,aT/(1.2*P));arcG.scale.set(Te>=0?sc:-sc,sc,sc);
 camUp();ren.render(scene,cam);drawWave();
-if(now-mt>150){mt=now;const rpmReal=wf/(2*Math.PI)*60/kSlow(),sr=fR*60/P,sat=(3/NT)*(50/fR)>SAT;
+if(now-mt>150){mt=now;const rpmReal=wf/(2*Math.PI)*60/kSlow(),sr=fR*60/P,sat=(1/NT)*(50/fR)*(Vi/VN)>SAT;
 $('mS').textContent=Math.round(sr)+' rpm';$('mP').textContent=2*P;
 $('mI').textContent=kCur().toFixed(2)+'×'+(sat?'+':'');$('mB').textContent=kB.toFixed(2)+'×'+(sat?' saturado':'');
 $('mT').textContent=(P*Math.pow(kB,2)).toFixed(1)+'×';
 $('mR').textContent=(Math.abs(rpmReal)<5?0:Math.round(Math.abs(rpmReal)/10)*10)+' rpm'+(Math.abs(rpmReal)<5?'':rpmReal>0?' ↺':' ↻');
 let st;if(Math.abs(w)<.004)st='Zumba, no arranca';else if(Math.abs(w)<.85*wsy&&Math.abs(Te)>.03&&Math.sign(Te)===Math.sign(w))st='Acelerando';else if(Math.abs(w)>=.85*wsy)st='Girando '+(w>0?'↺':'↻')+', un poco más lento que el campo';else st='Se frena';
-$('mE').textContent=st}
+$('mE').textContent=st;const z=st==='Zumba, no arranca';$('bL').classList.toggle('hint',z);$('bRr').classList.toggle('hint',z)}
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 function slowLabel(){$('ok').textContent='1/'+Math.round(1/kSlow())}
@@ -239,7 +299,7 @@ $('sk').oninput=e=>{const old=kSlow();spd=+e.target.value;w*=kSlow()/old;wf*=kSl
 $('sp').oninput=e=>{P=+e.target.value;$('op').textContent=P+' ('+2*P+' polos)';build()};
 $('sn').oninput=e=>{NT=+e.target.value;$('on').textContent=NT;build()};
 $('sf').oninput=e=>{fR=+e.target.value;$('of').textContent=fR+' Hz'};
-$('sv').oninput=e=>{Vp=+e.target.value;$('ov').textContent=Vp+' %'};
+$('sv').oninput=e=>{Vi=+e.target.value;$('ov').textContent=Vi+' V'};
 $('bP').onclick=()=>{paused=!paused;$('bP').innerHTML=paused?'<i class="ti ti-player-play" aria-hidden="true"></i> Seguir':'<i class="ti ti-player-pause" aria-hidden="true"></i> Pausa'};
 $('bF').onclick=()=>{showF=!showF;$('bF').classList.toggle('on',showF)};
 $('bD').onclick=()=>{two=!two;$('bD').classList.toggle('on',two)};
@@ -247,6 +307,9 @@ const push=d=>{const wsy=2*Math.PI*fR*kSlow()/P;w+=d*.4*wsy};
 $('bL').onclick=()=>push(1);$('bRr').onclick=()=>push(-1);$('bX').onclick=()=>{w=0;wf=0};
 $('tC').onclick=()=>{tC=!tC;setOp([coreM],tC,.22);$('tC').classList.toggle('on',tC)};
 $('tS').onclick=()=>{tS=!tS;setOp([steel,...shoes],tS);$('tS').classList.toggle('on',tS)};
+function setSM(m){SM=m;one=false;setOp([steel],tS);$('mR1').classList.toggle('on',m==='R');$('mP1').classList.toggle('on',m!=='R');build()}
+$('b1').onclick=()=>{if(SM!=='R')return;one=!one;applyOne()};$('bPv').onclick=()=>{if(SM!=='R')return;one=true;oneIdx--;applyOne()};$('bNx').onclick=()=>{if(SM!=='R')return;one=true;oneIdx++;applyOne()};
+$('mR1').onclick=()=>setSM('R');$('mP1').onclick=()=>setSM('P');
 $('tB').onclick=()=>{tB=!tB;setOp([cu],tB);$('tB').classList.toggle('on',tB)};
 slowLabel();
 </script>

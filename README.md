@@ -21,14 +21,10 @@ pasos/
     v1-final.html
   02-monofasico-campo-pulsante/
     index.html
-    v1-una-bobina.html
-    v2-espiras.html
-    v3-cables-sin-cruce.html
-    v4-pares-de-polos.html
-    v5-velocidad-reproduccion.html
-    v6-tension-en-volts.html
-    v7-bobinado-en-ranuras.html
-    v8-rotor-real.html
+    v1-espiras.html
+    v2-polos-frecuencia-tension.html
+    v3-bobinado-en-ranuras.html
+    v4-rotor-real.html
   03-carga-y-deslizamiento/
     index.html
     v1-motor-0-75kW.html
@@ -61,20 +57,16 @@ Versión:
 
 1. **Final:** con + y −, y las delgas van sin buje para que se vean las soldaduras.
 
-### Paso 2 · Monofásico de inducción: el campo pulsa (8 versiones)
+### Paso 2 · Monofásico de inducción: el campo pulsa (4 versiones)
 
 Estator con polos salientes y bobinas, más un rotor jaula de ardilla con núcleo de chapas, barras de aluminio y anillos de cortocircuito. El campo pulsa, el rotor zumba y no arranca, y con un empujón sigue hacia ese lado. "Dos campos" muestra el campo que pulsa como la suma de dos mitades que giran en sentidos opuestos.
 
 Versiones:
 
-1. **Una bobina.**
-2. **Espiras (1 a 5):** con tensión fija, más espiras dan menos campo. Con pocas espiras el hierro se satura.
-3. **Cables sin cruce:** corrección del dibujo.
-4. **Pares de polos (1 a 3):** a 50 Hz dan 3000, 1500 o 1000 rpm, y la fuerza crece con los polos.
-5. **Velocidad de reproducción:** cámara lenta, frecuencia real en Hz y rpm reales. Muestra la relación V/f.
-6. **Vᵢ en volts (90 a 240 V, nominal 220 V):** la fuerza crece con el cuadrado de la tensión.
-7. **Bobinado en ranuras:** estator real con 24 ranuras y bobinado concéntrico, con alambres, papel aislante y cuña en cada ranura. Bornera y puentes entre grupos de bobinas, en serie. El botón "Una bobina" con ‹ › muestra cada bobina sola. La jaula tiene barras inclinadas, y se puede comparar con los polos salientes.
-8. **Rotor real:** paquete de chapas con agujeros girados (de ahí la inclinación de las barras), jaula de aluminio fundido con anillos y aletas, y eje con rulemanes y chavetero. Tiene vistas del rotor completo, solo la jaula y solo las chapas.
+1. **Espiras (1 a 5):** una bobina; 1 espira es el motor de referencia. Con tensión fija, más espiras dan menos campo. El botón Empujón brilla mientras el rotor zumba sin arrancar.
+2. **Polos, frecuencia y tensión:** 1 a 3 pares de polos (a 50 Hz dan 3000, 1500 o 1000 rpm), frecuencia en Hz y rpm reales, Vᵢ de 90 a 240 V (nominal 220 V) y velocidad de reproducción. Muestra la relación V/f y que la fuerza crece con el cuadrado de la tensión.
+3. **Bobinado en ranuras:** estator real con 24 ranuras y bobinado concéntrico, con alambres, papel aislante y cuña en cada ranura. Bornera y puentes entre grupos de bobinas, en serie. El botón "Una bobina" con ‹ › muestra cada bobina sola. La jaula tiene barras inclinadas, y se puede comparar con los polos salientes.
+4. **Rotor real:** paquete de chapas con agujeros girados (de ahí la inclinación de las barras), jaula de aluminio fundido con anillos y aletas, y eje con rulemanes y chavetero. Tiene vistas del rotor completo, solo la jaula y solo las chapas.
 
 ### Paso 3 · Carga y deslizamiento (1 versión)
 
@@ -104,6 +96,6 @@ Motor de referencia de 0,75 kW, 220 V y 50 Hz, calculado con el circuito equival
 ## Notas de física y simplificaciones
 
 - Los puntos amarillos indican sentido y cantidad de corriente, no la velocidad real de los electrones, que avanzan fracciones de mm/s.
-- Desde la v7 del paso 2 el estator se puede ver con ranuras, como en la mayoría de los motores reales. En los pasos anteriores se usan polos salientes, porque se ven más claros y el campo es equivalente.
+- Desde la v3 del paso 2 el estator se puede ver con ranuras, como en la mayoría de los motores reales. En los pasos anteriores se usan polos salientes, porque se ven más claros y el campo es equivalente.
 - En los pasos 1 y 2 las magnitudes son relativas (×). En el paso 3 son valores reales de un motor típico de 0,75 kW, no de una marca en particular.
 - La red en Argentina es monofásica de 220 V y 50 Hz.

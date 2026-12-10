@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paso 2 · Monofásico de inducción: el campo pulsa · v6 Tensión en volts</title>
+<title>Paso 2 · Monofásico de inducción: el campo pulsa · v2 Polos, frecuencia y tensión</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="../../assets/base.css">
 </head>
 <body>
 <main>
-<header class="top"><h1>Paso 2 · Monofásico de inducción: el campo pulsa · v6 Tensión en volts</h1><nav style="display:flex;gap:12px;font-size:14px"><a href="index.html">Visor</a><a href="../../index.html">Índice</a></nav></header>
+<header class="top"><h1>Paso 2 · Monofásico de inducción: el campo pulsa · v2 Polos, frecuencia y tensión</h1><nav style="display:flex;gap:12px;font-size:14px"><a href="index.html">Visor</a><a href="../../index.html">Índice</a></nav></header>
 <h2 class="sr-only">Motor monofásico de inducción sin capacitor con pares de polos, espiras, frecuencia real, tensión de entrada en volts y velocidad de reproducción.</h2>
 <style>
 .mc{background:var(--bg-neutral);border-radius:var(--radius);padding:8px 12px}
@@ -27,6 +27,9 @@ button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(
 .cap{font-size:13px;color:var(--text-secondary)}
 details{border:0.5px solid var(--border-strong);border-radius:var(--radius);padding:8px 12px;margin-top:10px}
 summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}50%{box-shadow:0 0 12px 3px rgba(255,224,102,.55);border-color:#FFE066}}
+button.hint{animation:pulso 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){button.hint{animation:none;border-color:#FFE066}}
 </style>
 <div id="v3" style="width:100%"><canvas id="cv" style="width:100%;display:block;touch-action:pan-y"></canvas></div>
 <div class="bt">
@@ -47,7 +50,7 @@ summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
 </div>
 <div class="row"><label for="sk">Velocidad</label><input type="range" id="sk" min="5" max="100" step="5" value="25" style="flex:1"><output id="ok">1/200</output></div>
 <div class="row"><label for="sp">Pares de polos</label><input type="range" id="sp" min="1" max="3" step="1" value="1" style="flex:1"><output id="op">1 (2 polos)</output></div>
-<div class="row"><label for="sn">Espiras</label><input type="range" id="sn" min="1" max="5" step="1" value="3" style="flex:1"><output id="on">3</output></div>
+<div class="row"><label for="sn">Espiras</label><input type="range" id="sn" min="1" max="5" step="1" value="1" style="flex:1"><output id="on">1</output></div>
 <div class="row"><label for="sf">Frecuencia</label><input type="range" id="sf" min="10" max="60" step="5" value="50" style="flex:1"><output id="of">50 Hz</output></div>
 <div class="row"><label for="sv">V<sub>i</sub></label><input type="range" id="sv" min="90" max="240" step="5" value="220" style="flex:1"><output id="ov">220 V</output></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
@@ -66,12 +69,29 @@ summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
 <span class="lg"><span class="sw" style="background:#97C459"></span>Fuerza de giro neta</span>
 </div>
 </details>
-<details class="expl"><summary>Explicación</summary><div style="font-size:15px;line-height:1.6;color:var(--text-primary)"><p>Versión final del paso 2: la tensión se ajusta en volts con <b>V<sub>i</sub></b> (tensión de entrada), de 90 a 240 V. 220 V es la tensión nominal del motor monofásico en Argentina.</p>
+<details class="expl"><summary>Explicación</summary><div style="font-size:15px;line-height:1.6;color:var(--text-primary)"><p>Se manejan los pares de polos, la frecuencia y la tensión de la red, con una velocidad de reproducción para verlo en cámara lenta. Sigue sin capacitor y arranca con empujón.</p>
+<p><b>Pares de polos</b> (1 a 3):</p>
 <ul>
-<li>La fuerza crece con el cuadrado de la tensión: a 150 V cae a menos de la mitad. Es lo que pasa cuando un motor arranca mal porque la línea está baja.</li>
-<li>Por encima de 220 V, con pocas espiras, el hierro se satura.</li>
+<li><b>Polos alternados:</b> con 2 o 3 pares quedan N, S, N, S alrededor del estator. Las líneas violetas van de cada N al S de al lado, curvándose dentro del rotor.</li>
+<li><b>Más polos, menos vueltas:</b> a 50 Hz la velocidad sincrónica es 3000 rpm (2 polos), 1500 (4 polos) o 1000 (6 polos). Una chapa que dice 1450 rpm es de 4 polos.</li>
+<li><b>Más fuerza:</b> con la misma potencia, el motor más lento hace más fuerza. Por eso ventiladores de techo y lavarropas usan muchos polos.</li>
+<li>Con cualquier cantidad de polos el campo sigue pulsando: tampoco arranca solo.</li>
+<li><b>Eje magnético:</b> es la línea por donde apunta el campo, no el eje mecánico. Las bobinas van siempre en el estator.</li>
 </ul>
-<p><b>Pendiente:</b> hablar de cómo están las bobinas en un motor real, repartidas en ranuras en lugar de polos salientes.</p></div></details>
+<p><b>Tiempos y frecuencia:</b></p>
+<ul>
+<li><b>Velocidad:</b> velocidad de reproducción. 1/200 quiere decir que un segundo real dura 200 en pantalla. Frena todo junto: campo, rotor, puntos y fuerzas.</li>
+<li><b>Frecuencia en Hz reales</b> (10 a 60, con 50 por defecto) y velocidades en rpm reales.</li>
+<li><b>Relación V/f:</b> con la misma tensión, si se baja la frecuencia suben el campo y la corriente. A 30 Hz ya se satura. Por eso los variadores bajan la tensión junto con la frecuencia.</li>
+<li>Los puntos amarillos solo indican sentido y cantidad de corriente: los electrones reales avanzan fracciones de milímetro por segundo.</li>
+</ul>
+<p><b>Tensión:</b></p>
+<ul>
+<li><b>V<sub>i</sub></b> (tensión de entrada) va de 90 a 240 V. 220 V es la tensión nominal del motor monofásico en Argentina.</li>
+<li>La fuerza crece con el cuadrado de la tensión: a 150 V cae a menos de la mitad. Es lo que pasa cuando un motor arranca mal porque la línea está baja.</li>
+<li>Tensión alta y frecuencia baja juntas saturan el hierro antes.</li>
+<li><b>Fuerza máxima:</b> lo que puede tirar el motor comparado con el de referencia (1 espira, 2 polos, 220 V y 50 Hz). Crece con los pares de polos y con el cuadrado del campo.</li>
+</ul></div></details>
 <details><summary>Leyenda de colores</summary>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:8px">
 <div class="lg"><span class="sw" style="background:#8a8780"></span>Estator (hierro)</div>
@@ -82,7 +102,7 @@ summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--text-primary)}
 <div class="lg"><span class="sw" style="background:#D3D1C7"></span>Jaula (aluminio)</div>
 <div class="lg"><span class="sw" style="background:#3C3489"></span>Fuente (red)</div>
 <div class="lg"><span class="sw" style="background:#FFE066;border-radius:50%"></span>Corriente</div>
-<div class="lg"><span class="sw" style="background:#AFA9EC"></span>Campo que pulsa</div>
+<div class="lg"><span class="sw" style="background:#8E6CEF"></span>Campo que pulsa</div>
 <div class="lg"><span class="sw" style="background:#5DCAA5"></span>Mitad que gira ↺</div>
 <div class="lg"><span class="sw" style="background:#ED93B1"></span>Mitad que gira ↻</div>
 <div class="lg"><span class="sw" style="background:#97C459"></span>Fuerzas en barras y neta</div>
@@ -129,7 +149,7 @@ const src=new THREE.Mesh(new THREE.BoxGeometry(.7,.6,.5),new THREE.MeshStandardM
 const spN=new THREE.SpriteMaterial({map:circTex('N','#E24B4A','#ffffff'),depthTest:false}),spS=new THREE.SpriteMaterial({map:circTex('S','#378ADD','#ffffff'),depthTest:false});
 const fieldM=new THREE.LineBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.6}),fcM=new THREE.MeshBasicMaterial({color:0xAFA9EC,transparent:true,opacity:.7});
 const coneG=new THREE.ConeGeometry(.06,.18,8);
-let P=1,NT=3,poleG=new THREE.Group(),fieldG=new THREE.Group(),shoes=[],sprites=[],fCones=[],pC=null;stator.add(poleG);scene.add(fieldG);
+let P=1,NT=1,poleG=new THREE.Group(),fieldG=new THREE.Group(),shoes=[],sprites=[],fCones=[],pC=null;stator.add(poleG);scene.add(fieldG);
 const zA=1.6,zB=1.9,zC=2.2;
 function clearG(g){g.traverse(o=>{if(o.geometry&&o.geometry!==coneG)o.geometry.dispose()});while(g.children.length)g.remove(g.children[0])}
 function build(){clearG(poleG);clearG(fieldG);sprites.forEach(s=>scene.remove(s));shoes=[];sprites=[];fCones=[];
@@ -162,7 +182,7 @@ seg(V(0,0,-1.9),V(0,0,2.0),.08,M(0x9a9a9a,{metalness:.7,roughness:.3}),rot);
 const tick=new THREE.Mesh(new THREE.BoxGeometry(.08,.5,.06),M(0xFAC775));tick.position.set(0,.45,1.35);rot.add(tick);
 function arrow(c,r,hr,hl){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35});const s=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,10),m),h=new THREE.Mesh(new THREE.ConeGeometry(hr,hl,14),m);g.add(s,h);g.userData={s,h,hl};scene.add(g);return g}
 function setArrow(g,o,dir,len,vis){const{s,h,hl}=g.userData;g.position.copy(o);g.quaternion.setFromUnitVectors(V(0,1,0),dir.clone().normalize());const L=Math.max(len-hl,.01);s.scale.y=L;s.position.y=L/2;h.position.y=L+hl/2;g.visible=vis}
-const aRes=arrow(0xAFA9EC,.07,.17,.32);const aFw=[0,1,2].map(()=>arrow(0x5DCAA5,.045,.12,.24)),aBw=[0,1,2].map(()=>arrow(0xED93B1,.045,.12,.24));
+const aRes=arrow(0x8E6CEF,.07,.17,.32);const aFw=[0,1,2].map(()=>arrow(0x5DCAA5,.045,.12,.24)),aBw=[0,1,2].map(()=>arrow(0xED93B1,.045,.12,.24));
 const barA=[];for(let j=0;j<NB;j++)barA.push(arrow(0x97C459,.03,.08,.16));
 const arcG=new THREE.Group();scene.add(arcG);{const m=new THREE.MeshStandardMaterial({color:0x97C459,emissive:0x97C459,emissiveIntensity:.35});const ar=1.4,r0=.55;arcG.add(new THREE.Mesh(new THREE.TorusGeometry(r0,.05,8,32,ar),m));const cn=new THREE.Mesh(new THREE.ConeGeometry(.13,.28,14),m);cn.position.set(r0*Math.cos(ar),r0*Math.sin(ar),0);cn.quaternion.setFromUnitVectors(V(0,1,0),V(-Math.sin(ar),Math.cos(ar),0));arcG.add(cn);arcG.position.z=1.75;arcG.rotation.z=.5}
 const mX=new THREE.MeshBasicMaterial({map:circTex('x','#FFE066','#412402'),transparent:true,side:THREE.DoubleSide});
@@ -174,8 +194,8 @@ let paused=false,showF=true,two=false,fR=50,Vi=220,th=0,w=0,ps=0,wf=0,sC=0,tt=0,
 const sm=.3,Kt=1.6,bf=.03,SAT=1.6,VN=220;
 const kSlow=()=>spd/100*.02;
 const fK=r=>2*r*sm/(sm*sm+r*r);
-const kField=()=>Math.min(SAT,(3/NT)*(50/fR)*(Vi/VN));
-const kCur=()=>(Vi/VN)*Math.pow(3/NT,2)*(50/fR);
+const kField=()=>Math.min(SAT,(1/NT)*(50/fR)*(Vi/VN));
+const kCur=()=>(Vi/VN)*Math.pow(1/NT,2)*(50/fR);
 const torqueAt=(wm_,kB,ws)=>Kt*P*kB*kB*(fK(1-P*wm_/ws)+fK(-1-P*wm_/ws));
 build();
 let az=.45,el=.34,dist=12.5,front=false;const tgt=V(0,.5,.4);
@@ -224,13 +244,13 @@ setArrow(barA[j],V(.9*c,.9*s,0),V(-s*sg,c*sg,0),.2+.8*Math.min(1,Math.abs(F)/.6)
 const d=bd[j];d.position.set(.9*c,.9*s,1.33);d.visible=Math.abs(ib)>.05;d.material=ib>0?mO:mX}
 const aT=Math.abs(Te);arcG.visible=showF&&aT>.03;const sc=.6+.8*Math.min(1,aT/(1.2*P));arcG.scale.set(Te>=0?sc:-sc,sc,sc);
 camUp();ren.render(scene,cam);drawWave();
-if(now-mt>150){mt=now;const rpmReal=wf/(2*Math.PI)*60/kSlow(),sr=fR*60/P,sat=(3/NT)*(50/fR)*(Vi/VN)>SAT;
+if(now-mt>150){mt=now;const rpmReal=wf/(2*Math.PI)*60/kSlow(),sr=fR*60/P,sat=(1/NT)*(50/fR)*(Vi/VN)>SAT;
 $('mS').textContent=Math.round(sr)+' rpm';$('mP').textContent=2*P;
 $('mI').textContent=kCur().toFixed(2)+'×'+(sat?'+':'');$('mB').textContent=kB.toFixed(2)+'×'+(sat?' saturado':'');
 $('mT').textContent=(P*Math.pow(kB,2)).toFixed(1)+'×';
 $('mR').textContent=(Math.abs(rpmReal)<5?0:Math.round(Math.abs(rpmReal)/10)*10)+' rpm'+(Math.abs(rpmReal)<5?'':rpmReal>0?' ↺':' ↻');
 let st;if(Math.abs(w)<.004)st='Zumba, no arranca';else if(Math.abs(w)<.85*wsy&&Math.abs(Te)>.03&&Math.sign(Te)===Math.sign(w))st='Acelerando';else if(Math.abs(w)>=.85*wsy)st='Girando '+(w>0?'↺':'↻')+', un poco más lento que el campo';else st='Se frena';
-$('mE').textContent=st}
+$('mE').textContent=st;const z=st==='Zumba, no arranca';$('bL').classList.toggle('hint',z);$('bRr').classList.toggle('hint',z)}
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 function slowLabel(){$('ok').textContent='1/'+Math.round(1/kSlow())}
