@@ -28,8 +28,9 @@ pasos/
   03-carga-y-deslizamiento/
     index.html
     v1-motor-0-75kW.html
-borradores/
-  capacitor-permanente.html     Para el final
+  04-capacitor-permanente/
+    index.html
+    v1-capacitor-permanente.html
 ```
 
 Cada versión es una página independiente. Tiene su explicación en un desplegable "Explicación", además de la leyenda de colores y el gráfico, también desplegables.
@@ -86,15 +87,20 @@ Valores con 1 espira (el motor de referencia), 220 V, 50 Hz y 4 polos (1500 rpm 
 - **Clavado:** pasando el par máximo (unos 11 N·m), el motor se frena, se para y queda consumiendo 25 A sin arrancar.
 - **Rotor bloqueado:** consume 25 A y no hace fuerza, porque sin capacitor no hay par de arranque.
 
-## Borradores
+### Paso 4 · Capacitor permanente: el campo gira (1 versión)
 
-- **Capacitor permanente:** bobina auxiliar a 90° con un capacitor. El campo gira y el motor arranca solo. Tiene botones para invertir el giro y para sacar el capacitor. Todavía usa frecuencia y tensión relativas.
+El mismo motor con una bobina auxiliar a 90° y un capacitor en serie. La corriente auxiliar se adelanta unos 80°, el campo gira y el motor arranca solo. 2 polos fijos.
+
+Versión:
+
+1. **Bobina auxiliar:** en "Polos salientes" la auxiliar son los polos de arriba y abajo; en "Ranuras" ocupa el tercio de ranuras que quedaba vacío. Botones para sacar el capacitor (vuelve a pulsar y zumba) y para invertir el giro (da vuelta la auxiliar). Gráfico con las dos corrientes y el recorrido de la punta del campo (casi un círculo con capacitor, una línea sin él). Los deslizables de espiras, frecuencia y tensión cambian las dos bobinas juntas; el desfase queda fijo en 80°.
 
 ## Plan pendiente
 
 1. Trifásico: tres bobinas a 120°, el campo que gira solo sin capacitor, e inversión cruzando dos fases.
 2. Opciones a revisar al final: espira de sombra, motor universal y fase partida resistiva.
-3. Capacitor: permanente (borrador hecho) y de arranque con centrífugo.
+3. Capacitor de arranque con centrífugo.
+4. Paso 4: cálculo del capacitor (µF y espiras de la auxiliar que cambian el desfase).
 
 ## Notas de física y simplificaciones
 
