@@ -207,7 +207,7 @@ const Z=cadd(cadd(cx(R1,X1),Zf),Zb),I=Vv/cabs(Z);
 const wsm=2*Math.PI*fv/pp,T=I*I*(Zf.re-Zb.re)/wsm;
 const af=I*cabs(cdiv(jXm,cadd(jXm,Z2f))),ab=I*cabs(cdiv(jXm,cadd(jXm,Z2b)));
 return{I,T,af,ab,psf:Math.atan2(X2*Math.abs(sf),R2),psb:Math.atan2(X2*Math.abs(sb),R2)}}
-function nominal(){Tn=circ(.05,220,50,3,P).T;let m=0;for(let i=1;i<=200;i++){const s=i/200;m=Math.max(m,circ(s,Vi,fR,NT,P).T)}Tmax=m;Ilr=circ(1,220,50,3,P).I}
+function nominal(){Tn=circ(.05,220,50,1,P).T;let m=0;for(let i=1;i<=200;i++){const s=i/200;m=Math.max(m,circ(s,Vi,fR,NT,P).T)}Tmax=m;Ilr=circ(1,220,50,1,P).I}
 build();
 let az=.55,el=.34,dist=13.5,front=false;const tgt=V(0,.5,-.1);
 const clampD=d=>Math.min(22,Math.max(5,d));
@@ -270,7 +270,7 @@ $('mL').textContent=(Lp/100*Tn).toFixed(2)+' N·m';$('mW').textContent=(run?Math
 let st;
 if(locked)st='Rotor bloqueado: '+cS.I.toFixed(0)+' A y sin fuerza de arranque. Así se quema.';
 else if(!run){st=wasRun?'Clavado: la carga superó el par máximo. Consume '+cS.I.toFixed(0)+' A y no vuelve a arrancar.':'Quieto: zumba, consume '+cS.I.toFixed(0)+' A. Necesita empujón.'}
-else{wasRun=true;const net=Math.abs(Te)-(TL+Tfr);if(net>.05*Tn)st='Acelerando';else if(net<-.05*Tn)st='Frenándose: la carga es mayor que la fuerza del motor';else st='Girando con carga. Deslizamiento '+(100*sl).toFixed(1)+' %'+(cS.I>1.15*circ(.05,220,50,3,P).I?'. Sobrecargado: corriente arriba de la nominal':'')}
+else{wasRun=true;const net=Math.abs(Te)-(TL+Tfr);if(net>.05*Tn)st='Acelerando';else if(net<-.05*Tn)st='Frenándose: la carga es mayor que la fuerza del motor';else st='Girando con carga. Deslizamiento '+(100*sl).toFixed(1)+' %'+(cS.I>1.15*circ(.05,220,50,1,P).I?'. Sobrecargado: corriente arriba de la nominal':'')}
 if(run&&!locked)wasRun=true;
 $('mE').textContent=st}
 requestAnimationFrame(frame)}

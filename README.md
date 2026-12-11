@@ -72,13 +72,16 @@ Versiones:
 
 Motor de referencia de 0,75 kW, 220 V y 50 Hz, calculado con el circuito equivalente del monofásico (teoría de los dos campos giratorios). Corriente en A, par en N·m y potencia en W. Atrás hay una polea con un freno como carga.
 
-| Carga (4 polos) | Deslizamiento | Corriente | Potencia |
-|---|---|---|---|
-| 0 % | ~0,1 % | 4,4 A | 0 W |
-| 50 % | 2,4 % | 4,9 A | ~390 W |
-| 100 % (5,1 N·m) | 5,1 % | 6,3 A | ~765 W |
-| 150 % | 8,7 % | 8,6 A | ~1100 W |
-| Rotor bloqueado | 100 % | 25 A | 0 W |
+Valores con 1 espira (el motor de referencia), 220 V, 50 Hz y 4 polos (1500 rpm sincrónicas):
+
+| Carga | Par de carga | Deslizamiento | Velocidad | Corriente | Potencia en el eje |
+|---|---|---|---|---|---|
+| 0 % | 0 N·m | ~0,1 % | 1498 rpm | 4,4 A | 0 W |
+| 50 % | 2,6 N·m | 2,4 % | 1465 rpm | 4,9 A | ~390 W |
+| 100 % (nominal) | 5,1 N·m | 5,1 % | 1424 rpm | 6,3 A | ~765 W |
+| 150 % | 7,7 N·m | 8,7 % | 1370 rpm | 8,6 A | ~1100 W |
+| Par máximo | 11,3 N·m | ~23 % | ~1150 rpm | — | — |
+| Rotor bloqueado | 0 N·m (no arranca) | 100 % | 0 rpm | 25 A | 0 W |
 
 - **Clavado:** pasando el par máximo (unos 11 N·m), el motor se frena, se para y queda consumiendo 25 A sin arrancar.
 - **Rotor bloqueado:** consume 25 A y no hace fuerza, porque sin capacitor no hay par de arranque.

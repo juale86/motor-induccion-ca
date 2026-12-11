@@ -66,7 +66,7 @@ button.hint{animation:pulso 1.6s ease-in-out infinite}
 <div class="mc"><p class="ml">Corriente bobina</p><p class="mv" id="mI">1.00×</p></div>
 <div class="mc"><p class="ml">Campo</p><p class="mv" id="mB">1.00×</p></div>
 <div class="mc"><p class="ml">Polos</p><p class="mv" id="mP">2</p></div>
-<div class="mc"><p class="ml">Fuerza máxima</p><p class="mv" id="mT">1.0×</p></div>
+<div class="mc"><p class="ml">Fuerza máxima</p><p class="mv" id="mT">1.00×</p></div>
 <div class="mc" style="grid-column:1 / -1"><p class="ml">Estado</p><p class="mv" id="mE" style="font-size:15px">Quieto</p></div>
 </div>
 <details id="dW"><summary>Campo y fuerza en el tiempo</summary>
@@ -302,7 +302,7 @@ camUp();ren.render(scene,cam);drawWave();
 if(now-mt>150){mt=now;const rpmReal=wf/(2*Math.PI)*60/kSlow(),sr=fR*60/P,sat=(1/NT)*(50/fR)*(Vi/VN)>SAT;
 $('mS').textContent=Math.round(sr)+' rpm';$('mP').textContent=2*P;
 $('mI').textContent=kCur().toFixed(2)+'×'+(sat?'+':'');$('mB').textContent=kB.toFixed(2)+'×'+(sat?' saturado':'');
-$('mT').textContent=(P*Math.pow(kB,2)).toFixed(1)+'×';
+$('mT').textContent=(P*Math.pow(kB,2)).toFixed(2)+'×';
 $('mR').textContent=(Math.abs(rpmReal)<5?0:Math.round(Math.abs(rpmReal)/10)*10)+' rpm'+(Math.abs(rpmReal)<5?'':rpmReal>0?' ↺':' ↻');
 let st;if(Math.abs(w)<.004)st='Zumba, no arranca';else if(Math.abs(w)<.85*wsy&&Math.abs(Te)>.03&&Math.sign(Te)===Math.sign(w))st='Acelerando';else if(Math.abs(w)>=.85*wsy)st='Girando '+(w>0?'↺':'↻')+', un poco más lento que el campo';else st='Se frena';
 $('mE').textContent=st;const z=st==='Zumba, no arranca';$('bL').classList.toggle('hint',z);$('bRr').classList.toggle('hint',z)}
