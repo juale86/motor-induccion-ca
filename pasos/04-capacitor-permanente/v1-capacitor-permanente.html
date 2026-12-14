@@ -88,6 +88,7 @@ button.hint{animation:pulso 1.6s ease-in-out infinite}
 <li><b>Bobina auxiliar a 90°:</b> en "Polos salientes" son los polos de arriba y abajo, a 90° de los principales. En "Ranuras" ocupa el tercio de ranuras que en un motor sin capacitor queda vacío.</li>
 <li><b>El capacitor adelanta la corriente auxiliar:</b> está en serie con la bobina auxiliar, así que por los dos pasa la misma corriente. Las dos bobinas se alimentan de la misma red, pero el capacitor hace que la corriente auxiliar llegue a su máximo unos <b>80° antes</b> que la principal (casi un cuarto de ciclo).</li>
 <li><b>Dos pulsos que forman un campo que gira:</b> primero llega al máximo la auxiliar y el norte queda en un polo auxiliar; un momento después llega la principal y el norte pasa al polo principal de al lado; después la auxiliar se da vuelta, y así. El norte va saltando de polo en polo alrededor del estator: el campo gira y arrastra al rotor. En el gráfico, la punta del campo dibuja casi un círculo; sin capacitor dibuja una línea.</li>
+<li><b>Los puntos amarillos van y vienen, el polo gira:</b> los puntos muestran la corriente de cada bobina. Avanzan, se frenan y vuelven, porque la corriente es alterna; brillan más y van más rápido cuando esa corriente está cerca de su máximo, que es cuando más fuerte empuja esa bobina al campo. El polo no es una carga que viaja por el cable: es el resultado de sumar las dos bobinas. Es como la ola en un estadio: cada persona solo se para y se sienta, pero la ola da la vuelta. La rapidez de los puntos está exagerada para que se vea: los electrones reales apenas se mueven de su lugar.</li>
 <li><b>Por qué casi un círculo:</b> para que gire parejo, las dos corrientes tendrían que estar a 90° justos y ser igual de grandes. Acá están a 80° y la auxiliar es un poco más chica, así que queda un óvalo apenas aplastado: una de las dos mitades que giran es mucho más grande que la otra, pero la otra no desaparece del todo.</li>
 <li><b>El capacitor tiene que ser del tamaño justo:</b> su valor en microfaradios (µF) viene en la chapa del motor y está calculado para esa bobina auxiliar. Con menos µF la corriente auxiliar queda chica: el campo sale ovalado y el motor arranca con poca fuerza. Con más µF la corriente auxiliar crece de más y deja de estar bien corrida: el campo también sale ovalado, el motor vibra y la bobina auxiliar calienta, hasta puede quemarse. Por eso, al cambiarlo, se pone uno con los mismos µF y una tensión igual o mayor.</li>
 <li><b>Permanente:</b> el capacitor queda conectado siempre, también cuando el motor ya gira. Así el campo sigue girando parejo y el motor anda más silencioso y con menos vibración. Arranca con una fuerza moderada: para arranques pesados existe el capacitor de arranque, que se desconecta solo una vez que el motor tomó velocidad.</li>
@@ -286,10 +287,12 @@ const arcG=new THREE.Group();scene.add(arcG);{const m=new THREE.MeshStandardMate
 const mX=new THREE.MeshBasicMaterial({map:circTex('x','#FFE066','#412402'),transparent:true,side:THREE.DoubleSide});
 const mO=new THREE.MeshBasicMaterial({map:circTex('o','#FFE066','#412402'),transparent:true,side:THREE.DoubleSide});
 const dG=new THREE.CircleGeometry(.075,20),bd=[];for(let j=0;j<NB;j++){const d=new THREE.Mesh(dG,mX);scene.add(d);bd.push(d)}
-const dm=new THREE.MeshBasicMaterial({color:0xFFE066}),dg=new THREE.SphereGeometry(.055,8,6);
-const ND=110;const cDots=new THREE.InstancedMesh(dg,dm,ND);scene.add(cDots);
-const NS=150,sDots=new THREE.InstancedMesh(dg,dm,NS);scene.add(sDots);
-const NA=130,aDots=new THREE.InstancedMesh(dg,dm,NA);scene.add(aDots);
+const dmC=new THREE.MeshBasicMaterial({color:0xFFE066}),dmS=dmC.clone(),dmA=dmC.clone(),dg=new THREE.SphereGeometry(.055,8,6);
+const ND=110;const cDots=new THREE.InstancedMesh(dg,dmC,ND);scene.add(cDots);
+const NS=150,sDots=new THREE.InstancedMesh(dg,dmS,NS);scene.add(sDots);
+const NA=130,aDots=new THREE.InstancedMesh(dg,dmA,NA);scene.add(aDots);
+// Brillo de los puntos: corriente instantánea de su bobina respecto de su propio máximo
+const dLo=new THREE.Color(0x6B4A12),dHi=new THREE.Color(0xFFE066),glow=(m,f)=>m.color.copy(dLo).lerp(dHi,Math.abs(f));
 let paused=false,showF=true,two=false,fR=50,Vi=220,th=0,w=0,ps=0,wf=0,sC=0,sA=0,tt=0,hist=[],spd=25,capOn=true,sgn=-1;
 const sm=.3,Kt=1.6,bf=.03,SAT=1.6,VN=220;
 // Corriente auxiliar: 0,9 de la principal y adelantada 80° por el capacitor
@@ -347,6 +350,7 @@ else{sprites.forEach((sp,k)=>{const a=fa+(k?Math.PI:0);sp.position.set(1.25*Math
 slotDiscs.forEach(o=>{const i=o.aux?ia:im;o.d.visible=Math.abs(i)/SAT>.07;o.d.material=o.sg*i>0?mO:mX});
 fieldG.rotation.z=fa;fieldM.opacity=.08+.8*Math.min(1,aB);fcM.opacity=.08+.9*Math.min(1,aB);
 cDots.visible=SM!=='R'&&RV==='F';sDots.visible=SM==='R'&&RV==='F';aDots.visible=capOn&&RV==='F'&&!!auxLoop&&!(SM==='R'&&one);
+{const gC=Math.sin(ps),gA=Math.sin(ps+GAM),o=coilObjs[oneIdx];glow(dmC,gC);glow(dmA,gA);glow(dmS,SM==='R'&&one&&o&&o.aux?gA:gC)}
 if(SM!=='R'){for(let i=0;i<ND;i++){at(pC,sC+i*pC.T/ND,tmp);m4.makeTranslation(tmp.x,tmp.y,tmp.z);cDots.setMatrixAt(i,m4)}cDots.instanceMatrix.needsUpdate=true}
 else if(slotLoops.length){const o=coilObjs[oneIdx],L=one&&o?o.loop:slotLoops[0].p,nd=one?28:NS,sp=one&&o&&o.aux?sA:sC;sDots.count=nd;if(one&&o&&o.aux&&!capOn)sDots.count=0;for(let i=0;i<nd;i++){at(L,sp*2.2+i*L.T/nd,tmp);m4.makeTranslation(tmp.x,tmp.y,tmp.z);sDots.setMatrixAt(i,m4)}sDots.instanceMatrix.needsUpdate=true}
 if(aDots.visible){const L=auxLoop,k=SM==='R'?2.2:1;for(let i=0;i<NA;i++){at(L,sA*k+i*L.T/NA,tmp);m4.makeTranslation(tmp.x,tmp.y,tmp.z);aDots.setMatrixAt(i,m4)}aDots.instanceMatrix.needsUpdate=true}
